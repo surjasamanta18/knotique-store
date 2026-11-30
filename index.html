@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KNOTIQUE — Handmade Crochet Accessories & Lifestyle</title>
+  <meta name="description" content="Handmade crochet accessories crafted slowly, one stitch at a time. Discover artisanal hair bows, keychains, everlasting bouquets, and nursery garlands.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="KNOTIQUE — Handmade Crochet Accessories">
+  <meta property="og:description" content="Artisanal handmade crochet bows, keychains, bouquets, and bespoke accessories.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-crochet.svg">
+
+  <!-- Google Fonts Integration -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar" id="topHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-wordmark" aria-label="Knotique Homepage">
+        <span class="brand-name">Knotique</span>
+        <span class="brand-subtitle">Handmade Crochet</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="pages/shop.html" class="nav-link">Shop</a></li>
+          <li><a href="pages/shop.html#categories" class="nav-link">Collections</a></li>
+          <li><a href="pages/bespoke.html" class="nav-link">Custom</a></li>
+          <li><a href="#handmade-story" class="nav-link">Our Story</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions Right -->
+      <div class="nav-actions">
+        <!-- Search Icon Placeholder -->
+        <button class="icon-btn" id="searchBtn" aria-label="Search Catalog">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- Account Icon Placeholder -->
+        <button class="icon-btn" id="accountBtn" aria-label="Customer Account">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </button>
+
+        <!-- Cart Drawer Trigger Button -->
+        <button class="cart-trigger-btn" id="cartTriggerBtn" aria-label="Open Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-badge" id="cartHeaderBadge">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         1. FULL-BLEED LIFESTYLE HERO
+         ========================================================================= -->
+    <section class="hero-lookbook" aria-label="Knotique Studio Hero">
+      <img src="assets/images/hero-crochet.svg" alt="Knotique Handmade Crochet Collection" class="hero-background-img">
+      <div class="hero-scrim"></div>
+      
+      <div class="container">
+        <div class="hero-content-wrapper">
+          <span class="eyebrow-label">HANDMADE • SLOW CRAFT</span>
+          <h1 class="hero-title">Made to be kept.</h1>
+          <p class="hero-tagline">
+            Crochet pieces made by hand, one stitch at a time. Designed with organic yarns for everyday warmth and quiet charm.
+          </p>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem;">
+            <a href="pages/shop.html" class="btn btn-solid">
+              EXPLORE COLLECTION
+            </a>
+            <a href="#handmade-story" class="text-link">
+              Discover our story →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. NEW ARRIVALS
+         ========================================================================= -->
+    <section class="catalog-section" aria-label="New Arrivals">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-label">NEW IN STUDIO</span>
+          <h2>Freshly Crafted Arrivals</h2>
+          <p>The latest handcrafted accessories hot off our crochet hooks.</p>
+        </div>
+
+        <div class="products-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <div class="container"><div class="stitched-divider"></div></div>
+
+    <!-- =========================================================================
+         3. SHOP BY CATEGORY
+         ========================================================================= -->
+    <section style="padding: 2rem 0 4rem;" id="categories" aria-label="Shop by Category">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-label">BROWSE BY TYPE</span>
+          <h2>Shop by Category</h2>
+          <p>Find the perfect handmade piece for your hair, bag, or home decor.</p>
+        </div>
+
+        <div class="category-grid">
+          <a href="pages/shop.html?category=bows" class="category-tile">
+            <img src="assets/images/cat-bows.svg" alt="Crochet Bows Collection">
+            <div class="category-tile-overlay"></div>
+            <div class="category-tile-content">
+              <h3 class="category-tile-title">Bows</h3>
+              <span class="category-tile-subtitle">Hair & Bag Bows</span>
+            </div>
+          </a>
+
+          <a href="pages/shop.html?category=keychains" class="category-tile">
+            <img src="assets/images/cat-keychains.svg" alt="Crochet Keychains Collection">
+            <div class="category-tile-overlay"></div>
+            <div class="category-tile-content">
+              <h3 class="category-tile-title">Keychains</h3>
+              <span class="category-tile-subtitle">Charms & Tokens</span>
+            </div>
+          </a>
+
+          <a href="pages/shop.html?category=bouquets" class="category-tile">
+            <img src="assets/images/cat-bouquets.svg" alt="Everlasting Crochet Bouquets">
+            <div class="category-tile-overlay"></div>
+            <div class="category-tile-content">
+              <h3 class="category-tile-title">Bouquets</h3>
+              <span class="category-tile-subtitle">Everlasting Flowers</span>
+            </div>
+          </a>
+
+          <a href="pages/shop.html?category=garlands" class="category-tile">
+            <img src="assets/images/cat-garlands.svg" alt="Crochet Garlands Collection">
+            <div class="category-tile-overlay"></div>
+            <div class="category-tile-content">
+              <h3 class="category-tile-title">Garlands</h3>
+              <span class="category-tile-subtitle">Cozy Room Decor</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SHOP BY MOOD ("Find your little something")
+         ========================================================================= -->
+    <section class="mood-section" aria-label="Shop by Mood">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-label">CURATED MOODS</span>
+          <h2>Find Your Little Something</h2>
+          <p>Explore pieces tailored for gift-giving, daily wear, or special custom orders.</p>
+        </div>
+
+        <div class="mood-grid">
+          <a href="pages/shop.html?mood=for-her" class="mood-tile">
+            <span class="mood-icon">🌸</span>
+            <h3 class="mood-title">For Her</h3>
+            <p class="mood-desc">Delicate bows, floral charms & romantic pieces</p>
+          </a>
+
+          <a href="pages/shop.html?mood=for-everyday" class="mood-tile">
+            <span class="mood-icon">✨</span>
+            <h3 class="mood-title">For Everyday</h3>
+            <p class="mood-desc">Keychains & tote bag charms built for daily joy</p>
+          </a>
+
+          <a href="pages/shop.html?mood=for-gifting" class="mood-tile">
+            <span class="mood-icon">🎁</span>
+            <h3 class="mood-title">For Gifting</h3>
+            <p class="mood-desc">Everlasting bouquets & gift-boxed treasures</p>
+          </a>
+
+          <a href="pages/shop.html?mood=made-to-order" class="mood-tile">
+            <span class="mood-icon">🧶</span>
+            <h3 class="mood-title">Made-to-Order</h3>
+            <p class="mood-desc">Bespoke color palettes & custom dimensions</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. FEATURED PRODUCT — ASYMMETRICAL EDITORIAL LAYOUT
+         ========================================================================= -->
+    <section class="catalog-section" aria-label="Featured Editorial Spotlight">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-label">STUDIO SPOTLIGHT</span>
+          <h2>The Heirloom Bow Series</h2>
+        </div>
+
+        <div class="asymmetrical-grid">
+          <div class="asymmetrical-small-tile">
+            <span class="eyebrow-label">HAND-KNOTTED CLASSIC</span>
+            <h3 style="font-size: 1.8rem; margin: 0.5rem 0 0.25rem;">The Heirloom Velvet Bow</h3>
+            <p style="color: var(--accent-pink); font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">$28.00</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+              Each Heirloom Bow is crocheted slowly with double-combed organic cotton yarn, framed by subtle scalloped lace edges and tied with a soft velvet ribbon core.
+            </p>
+            <a href="pages/shop.html?category=bows" class="btn btn-solid btn-sm">
+              Shop Bow Collection
+            </a>
+          </div>
+
+          <div class="asymmetrical-large-tile">
+            <img src="assets/images/featured-editorial.svg" alt="Heirloom Bow Editorial Feature">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="stitched-divider"></div></div>
+
+    <!-- =========================================================================
+         6. THE HANDMADE STORY ("Made by Hand")
+         ========================================================================= -->
+    <section class="handmade-story-section" id="handmade-story" aria-label="The Handmade Story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-media-box">
+            <img src="assets/images/handmade-story.svg" alt="Artisan Crocheting by Hand in Studio">
+          </div>
+
+          <div>
+            <span class="eyebrow-label">MADE BY HAND</span>
+            <h2>Every piece starts with a thread.</h2>
+            <p style="color: var(--text-muted); font-size: 1.05rem; margin: 1.25rem 0 1.75rem; line-height: 1.7;">
+              Designed slowly. Crocheted by hand. Made especially for you. At Knotique, we reject mass factory production. Every single stitch is placed by hand in small batches, ensuring every piece carries warmth, character, and lasting quality.
+            </p>
+
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-title">100%</span>
+                <span class="stat-label">Handmade</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-title">Made to</span>
+                <span class="stat-label">Order</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-title">Small</span>
+                <span class="stat-label">Batch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SHORT PROCESS VIDEO
+         ========================================================================= -->
+    <section class="process-video-section" aria-label="Behind the Scenes Process Video">
+      <div class="container">
+        <span class="eyebrow-label">BEHIND THE SCENES</span>
+        <h2>A little piece of the process</h2>
+        <p style="color: var(--text-muted); max-width: 540px; margin: 0.5rem auto 0;">From single skeins of soft cotton yarn to finished handcrafted keepsakes.</p>
+
+        <!-- 
+             PLACEHOLDER NOTE: Drop real 5-8 second vertical mp4 video into assets/video/crochet-process.mp4
+             before production launch.
+        -->
+        <div class="process-video-container">
+          <video loop muted playsinline autoplay poster="assets/images/process-poster.svg">
+            <source src="assets/video/crochet-process.mp4" type="video/mp4">
+            <img src="assets/images/process-poster.svg" alt="Crochet process video poster fallback">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. BESTSELLERS
+         ========================================================================= -->
+    <section class="catalog-section" aria-label="Bestsellers Catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-label">COMMUNITY FAVORITES</span>
+          <h2>Bestselling Staples</h2>
+          <p>Our most beloved handcrafted keychains, bouquets, and accessories.</p>
+        </div>
+
+        <div class="products-grid" id="bestsellersGrid"></div>
+
+        <div style="text-align: center; margin-top: 3.5rem;">
+          <a href="pages/shop.html" class="btn btn-outline">
+            View Complete Catalog
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. CUSTOM ORDERS TEASER
+         ========================================================================= -->
+    <section style="padding: 5rem 0; background-color: var(--bg-sand); border-top: 1px solid var(--border-hairline);" aria-label="Custom Orders Teaser">
+      <div class="container" style="text-align: center; max-width: 700px;">
+        <span class="eyebrow-label">BESPOKE STUDIO</span>
+        <h2 style="margin: 0.75rem 0 1rem;">Made Just For You</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.6;">
+          Have something special in mind? Choose your colours, size and details, and we'll create a piece especially for you.
+        </p>
+        <a href="pages/bespoke.html" class="btn btn-solid">
+          Create Something Custom →
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. CUSTOMER / INSTAGRAM GALLERY ("Loved by you ♡")
+         ========================================================================= -->
+    <section class="gallery-section" aria-label="Customer Instagram Gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-label">@KNOTIQUE.CRAFT</span>
+          <h2>Loved by you ♡</h2>
+          <p>See how our community styles their handmade Knotique pieces in daily life.</p>
+        </div>
+
+        <!-- 
+             PLACEHOLDER NOTE: Replace placeholder quotes & images with real customer photos before launch.
+        -->
+        <div class="instagram-grid">
+          <div class="instagram-card">
+            <div class="instagram-img-box">
+              <img src="assets/images/insta-1.svg" alt="Customer showing Heirloom Bow clip">
+            </div>
+            <div class="instagram-caption">
+              "So much prettier in person! The velvet bow is my daily go-to accessory."
+              <span class="instagram-handle">— @victoria_s</span>
+            </div>
+          </div>
+
+          <div class="instagram-card">
+            <div class="instagram-img-box">
+              <img src="assets/images/insta-2.svg" alt="Customer bouquet display on nightstand">
+            </div>
+            <div class="instagram-caption">
+              "The everlasting bouquet still looks brand new on my bedside table! Never wilts."
+              <span class="instagram-handle">— @claire_h</span>
+            </div>
+          </div>
+
+          <div class="instagram-card">
+            <div class="instagram-img-box">
+              <img src="assets/images/insta-3.svg" alt="Customer keychain charm on canvas tote bag">
+            </div>
+            <div class="instagram-caption">
+              "Cutest bag charm ever! The crochet quality and brass clip are top-tier."
+              <span class="instagram-handle">— @emily_r</span>
+            </div>
+          </div>
+
+          <div class="instagram-card">
+            <div class="instagram-img-box">
+              <img src="assets/images/insta-4.svg" alt="Customer blossom garland in nursery">
+            </div>
+            <div class="instagram-caption">
+              "Ordered custom colors for our nursery garland and it turned out absolute perfection."
+              <span class="instagram-handle">— @hannah_m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         11. NEWSLETTER
+         ========================================================================= -->
+    <section style="padding: 4rem 0; background-color: var(--bg-sand); border-top: 1px solid var(--border-hairline);" aria-label="Newsletter Signup">
+      <div class="container" style="max-width: 600px; text-align: center;">
+        <span class="eyebrow-label">JOIN OUR ATELIER</span>
+        <h2>Small-Batch Dispatch</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0.75rem 0 1.75rem;">Subscribe to get early access to limited color drops & handmade restocks.</p>
+        <form onsubmit="event.preventDefault(); alert('Thank you for joining the Knotique community!');" style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+          <input type="email" class="form-control" placeholder="Enter your email" required aria-label="Email for newsletter" style="max-width: 340px;">
+          <button type="submit" class="btn btn-pink">Join Us</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       12. FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">Knotique</span>
+          <p>A handmade crochet studio dedicated to slow craft. Hand-knotted bows, keychains, bouquets, and custom room decor made with organic yarns.</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/shop.html">Shop Catalog</a></li>
+            <li><a href="pages/bespoke.html">Custom Orders</a></li>
+            <li><a href="#handmade-story">Our Story</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="pages/shop.html?category=bows">Hair & Bag Bows</a></li>
+            <li><a href="pages/shop.html?category=keychains">Keychains & Charms</a></li>
+            <li><a href="pages/shop.html?category=bouquets">Everlasting Flowers</a></li>
+            <li><a href="pages/shop.html?category=garlands">Room Garlands</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Studio Contact</h4>
+          <p style="font-size: 0.9rem; color: var(--text-light);">hello@knotique.com</p>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Handmade with care in small batches.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> KNOTIQUE HANDMADE CROCHET. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SLIDE-OUT SHOPPING CART DRAWER COMPONENT
+       ========================================================================= -->
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping Bag Drawer">
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <h3>Shopping Bag</h3>
+        <button class="drawer-close-btn" id="cartDrawerCloseBtn" aria-label="Close Shopping Bag">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartDrawerItems">
+        <!-- Rendered dynamically by js/cart.js -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-subtotal">
+          <span>Subtotal</span>
+          <span class="amount" id="cartSubtotalAmount">$0.00</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Taxes and shipping calculated at checkout.</p>
+        <button class="btn btn-solid" id="checkoutCtaBtn" style="width: 100%;" data-checkout-provider="stripe-payment-link">
+          Proceed to Checkout ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

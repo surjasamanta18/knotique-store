@@ -1,0 +1,155 @@
+[
+  {
+    "id": "knot-001",
+    "name": "The Heirloom Velvet Crochet Bow",
+    "descriptor": "Handmade to order with organic cotton & velvet ribbon trim",
+    "price": 28.00,
+    "category": "Bows",
+    "subCategory": "bows",
+    "type": "single",
+    "image": "assets/images/heirloom-bow.svg",
+    "description": "A classic handmade crochet bow featuring delicate scalloped edging and a soft velvet center tie. Perfect for hair clips or bag accents.",
+    "variants": {
+      "color": ["Blush Pink", "Cream Ivory", "Sage Green"],
+      "size": ["Standard", "Large"]
+    },
+    "inStock": true,
+    "featured": true,
+    "dateAdded": "2026-08-25",
+    "isBestseller": true,
+    "mood": ["For Her", "For Everyday", "For Gifting"]
+  },
+  {
+    "id": "knot-002",
+    "name": "Mini Daisy Bloom Crochet Keychain",
+    "descriptor": "Hand-stitched cotton bloom with vintage brass ring",
+    "price": 18.00,
+    "category": "Keychains",
+    "subCategory": "keychains",
+    "type": "single",
+    "image": "assets/images/daisy-keychain.svg",
+    "description": "Charming hand-crocheted daisy keychain crafted with durable organic cotton yarn and a sturdy brass keyring. Ideal for keys or tote bags.",
+    "variants": {
+      "color": ["Sunflower Yellow", "Blush Pink", "Lavender"]
+    },
+    "inStock": true,
+    "featured": true,
+    "dateAdded": "2026-08-20",
+    "isBestseller": true,
+    "mood": ["For Everyday", "For Gifting"]
+  },
+  {
+    "id": "knot-003",
+    "name": "Forever Wildflower & Lavender Bouquet",
+    "descriptor": "6-stem everlasting handcrafted crochet floral bundle",
+    "price": 65.00,
+    "category": "Bouquets",
+    "subCategory": "bouquets",
+    "type": "single",
+    "image": "assets/images/wildflower-bouquet.svg",
+    "description": "An everlasting bouquet of 6 hand-stitched stems including lavender sprigs, chamomile daisies, and soft pink roses wrapped in natural kraft paper.",
+    "variants": {
+      "style": ["Wildflower Mix", "Pastel Rose Mix", "Warm Terracotta Mix"]
+    },
+    "inStock": true,
+    "featured": true,
+    "dateAdded": "2026-08-28",
+    "isBestseller": true,
+    "mood": ["For Her", "For Gifting", "Made-to-Order"]
+  },
+  {
+    "id": "knot-004",
+    "name": "Pastel Blossom Nursery & Room Garland",
+    "descriptor": "6-foot soft cotton thread garland with 12 crocheted flowers",
+    "price": 48.00,
+    "category": "Garlands",
+    "subCategory": "garlands",
+    "type": "single",
+    "image": "assets/images/blossom-garland.svg",
+    "description": "A dreamy 6-foot garland featuring 12 individually crocheted blossoms and wooden spacer beads. Adds soft handmade warmth to any cozy nook.",
+    "variants": {
+      "length": ["6 Feet (12 flowers)", "9 Feet (18 flowers)"]
+    },
+    "inStock": true,
+    "featured": false,
+    "dateAdded": "2026-08-10",
+    "isBestseller": false,
+    "mood": ["For Everyday", "Made-to-Order"]
+  },
+  {
+    "id": "knot-005",
+    "name": "Monstera Leaf & Botanical Bag Charm",
+    "descriptor": "Intricately crocheted monstera leaf charm in sage cotton",
+    "price": 22.00,
+    "category": "Keychains",
+    "subCategory": "keychains",
+    "type": "single",
+    "image": "assets/images/monstera-charm.svg",
+    "description": "Botanical-inspired hand-knotted monstera leaf bag charm crafted from fine sage green cotton yarn with gold clip hardware.",
+    "variants": {
+      "color": ["Sage Green", "Forest Green", "Earthy Taupe"]
+    },
+    "inStock": true,
+    "featured": false,
+    "dateAdded": "2026-08-15",
+    "isBestseller": true,
+    "mood": ["For Everyday", "For Gifting"]
+  },
+  {
+    "id": "knot-006",
+    "name": "The Satin Ribbon Cottagecore Bow Clip",
+    "descriptor": "Crochet lace bow with streaming satin ribbons",
+    "price": 24.00,
+    "category": "Bows",
+    "subCategory": "bows",
+    "type": "single",
+    "image": "assets/images/cottagecore-bow.svg",
+    "description": "A cottagecore-inspired lace crochet hair bow with flowing satin ribbons. Fitted with an alligator clip for easy styling.",
+    "variants": {
+      "color": ["Cream Ivory", "Dusty Rose", "Oatmeal"]
+    },
+    "inStock": true,
+    "featured": true,
+    "dateAdded": "2026-08-27",
+    "isBestseller": false,
+    "mood": ["For Her", "For Everyday"]
+  },
+  {
+    "id": "knot-007",
+    "name": "Everlasting Tulip Single Stem",
+    "descriptor": "Single hand-sculpted crochet tulip in soft pastel hues",
+    "price": 26.00,
+    "category": "Bouquets",
+    "subCategory": "bouquets",
+    "type": "single",
+    "image": "assets/images/tulip-stem.svg",
+    "description": "Single handcrafted crochet tulip with flexible wire stem for custom arrangement. A timeless token of affection that never fades.",
+    "variants": {
+      "color": ["Peach Pink", "Cream White", "Soft Lavender", "Buttercup Yellow"]
+    },
+    "inStock": true,
+    "featured": false,
+    "dateAdded": "2026-08-05",
+    "isBestseller": false,
+    "mood": ["For Gifting", "For Her"]
+  },
+  {
+    "id": "knot-008",
+    "name": "Celestial Star & Moon Wall Garland",
+    "descriptor": "Handmade starry night room garland with brass bell accents",
+    "price": 52.00,
+    "category": "Garlands",
+    "subCategory": "garlands",
+    "type": "single",
+    "image": "assets/images/celestial-garland.svg",
+    "description": "Whimsical room garland stringing together crocheted crescent moons, plush stars, and tiny brass chime bells on twisted linen cord.",
+    "variants": {
+      "color": ["Midnight & Cream", "Soft Neutral Beige", "Dusty Pink & Ivory"]
+    },
+    "inStock": true,
+    "featured": false,
+    "dateAdded": "2026-08-22",
+    "isBestseller": false,
+    "mood": ["Made-to-Order", "For Gifting"]
+  }
+]

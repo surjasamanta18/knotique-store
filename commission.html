@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Commission Inquiry — Cozy Yarn Handmade Crochet</title>
+  <meta name="description" content="Request a bespoke handcrafted crochet plushie, sweater, blanket, or accessory. Tailored color schemes and custom designs.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Custom Crochet Commission — Cozy Yarn">
+  <meta property="og:description" content="Design your dream crochet plushie, blanket, or wearable set.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts Integration -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheets (Relative to /pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar" id="topHeader">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-logo" aria-label="Cozy Yarn Homepage">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="#E899A2" stroke="#D37E88" stroke-width="2"/>
+          <path d="M12 20C12 15.5 15.5 12 20 12C24.5 12 28 15.5 28 20C28 24.5 24.5 28 20 28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="4" fill="#F7C844"/>
+          <path d="M26 10L32 4 M30 14L36 8" stroke="#3D2E2B" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Cozy Yarn</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#gallery" class="nav-link">Shop Gallery</a></li>
+          <li><a href="../index.html#about" class="nav-link">About Craft</a></li>
+          <li><a href="commission.html" class="nav-link nav-cta active">Custom Order ✦</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="commission-page">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Bespoke Handcrafted Creations</span>
+        <h2>Custom Commission Request Form</h2>
+        <div class="stitched-line"></div>
+        <p>Tell us about your dream crochet piece! Fill out the details below and we will get back to you within 24–48 hours with a price estimate and yarn availability.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <form id="commissionForm" novalidate>
+          <div class="form-grid">
+
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName" class="form-label">
+                Full Name <span class="required-star">*</span>
+              </label>
+              <input type="text" id="fullName" class="form-control" placeholder="e.g. Jane Doe" required aria-required="true">
+              <span class="error-message">Please enter your full name.</span>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label for="email" class="form-label">
+                Email Address <span class="required-star">*</span>
+              </label>
+              <input type="email" id="email" class="form-control" placeholder="jane@example.com" required aria-required="true">
+              <span class="error-message">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Phone Number (Optional) -->
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                Phone Number <span style="font-weight: normal; font-size: 0.85rem; color: var(--text-light);">(Optional)</span>
+              </label>
+              <input type="tel" id="phone" class="form-control" placeholder="(555) 000-0000">
+            </div>
+
+            <!-- Type of Commission -->
+            <div class="form-group">
+              <label for="commissionType" class="form-label">
+                Type of Commission <span class="required-star">*</span>
+              </label>
+              <select id="commissionType" class="form-control" required aria-required="true">
+                <option value="" disabled selected>Select category...</option>
+                <option value="plushie">🧸 Amigurumi Plushie</option>
+                <option value="sweater">🧶 Sweater / Cardigan</option>
+                <option value="blanket">🌼 Daisy / Granny Square Blanket</option>
+                <option value="accessory">🧢 Wearable Accessory (Hat / Tote Bag / Scarf)</option>
+                <option value="other">✨ Other Custom Idea</option>
+              </select>
+              <span class="error-message">Please select a commission type.</span>
+            </div>
+
+            <!-- Size / Dimensions -->
+            <div class="form-group">
+              <label for="dimensions" class="form-label">
+                Desired Size / Dimensions
+              </label>
+              <input type="text" id="dimensions" class="form-control" placeholder="e.g. 10 inches tall, Oversized Large, 50x60 inches">
+            </div>
+
+            <!-- Budget Range -->
+            <div class="form-group">
+              <label for="budgetRange" class="form-label">
+                Estimated Budget Range
+              </label>
+              <select id="budgetRange" class="form-control">
+                <option value="Under $40">Under $40 (Small plushies / keychains)</option>
+                <option value="$40 - $80" selected>$40 – $80 (Medium plushies / hats / totes)</option>
+                <option value="$80 - $150">$80 – $150 (Custom sweaters / large plushies)</option>
+                <option value="$150+">$150+ (Detailed blankets / multi-item sets)</option>
+              </select>
+            </div>
+
+            <!-- Pastel Color Swatches Selector -->
+            <div class="form-group full-width">
+              <label class="form-label">
+                Color Palette Preference (Select all that apply)
+              </label>
+              <div class="color-swatch-container">
+                <div class="swatch-item">
+                  <input type="checkbox" id="swatchRose" value="Dusty Rose">
+                  <label for="swatchRose" class="swatch-label">
+                    <span class="swatch-circle" style="background-color: #E899A2;"></span> Dusty Rose
+                  </label>
+                </div>
+                <div class="swatch-item">
+                  <input type="checkbox" id="swatchSage" value="Sage Green">
+                  <label for="swatchSage" class="swatch-label">
+                    <span class="swatch-circle" style="background-color: #9AB892;"></span> Sage Green
+                  </label>
+                </div>
+                <div class="swatch-item">
+                  <input type="checkbox" id="swatchYellow" value="Buttery Yellow">
+                  <label for="swatchYellow" class="swatch-label">
+                    <span class="swatch-circle" style="background-color: #F4C453;"></span> Buttery Yellow
+                  </label>
+                </div>
+                <div class="swatch-item">
+                  <input type="checkbox" id="swatchTerracotta" value="Warm Terracotta">
+                  <label for="swatchTerracotta" class="swatch-label">
+                    <span class="swatch-circle" style="background-color: #E07A5F;"></span> Terracotta
+                  </label>
+                </div>
+                <div class="swatch-item">
+                  <input type="checkbox" id="swatchCream" value="Organic Cream">
+                  <label for="swatchCream" class="swatch-label">
+                    <span class="swatch-circle" style="background-color: #FAF6EE; border: 1px solid #D5C7BD;"></span> Cream / Ivory
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Color Notes -->
+            <div class="form-group full-width">
+              <label for="colorNotes" class="form-label">
+                Additional Color Details or Yarn Preference
+              </label>
+              <input type="text" id="colorNotes" class="form-control" placeholder="e.g. Chenille velvet yarn, pastels only, or specific hex codes">
+            </div>
+
+            <!-- Timeline / Deadline -->
+            <div class="form-group">
+              <label for="deadline" class="form-label">
+                Desired Timeline / Deadline
+              </label>
+              <select id="deadline" class="form-control">
+                <option value="Flexible">Flexible (No rush)</option>
+                <option value="Within 2 weeks">Within 2 weeks</option>
+                <option value="Within 1 month">Within 1 month</option>
+                <option value="Specific Gift Date">Specific date (Note in details)</option>
+              </select>
+            </div>
+
+            <!-- Reference Image Upload Input -->
+            <div class="form-group">
+              <label for="referenceFile" class="form-label">
+                Reference Image Upload <span style="font-weight: normal; font-size: 0.82rem; color: var(--text-light);">(Optional)</span>
+              </label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="referenceFile" accept="image/*">
+                <svg class="file-upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <div class="file-upload-text">
+                  <strong>Click to select photo</strong> or drag & drop<br>
+                  <span style="font-size: 0.8rem; color: var(--text-light);">PNG, JPG, WEBP up to 10MB</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Additional Notes Textarea -->
+            <div class="form-group full-width">
+              <label for="additionalNotes" class="form-label">
+                Additional Project Notes & Inspiration
+              </label>
+              <textarea id="additionalNotes" class="form-control" rows="4" placeholder="Describe character details, pattern requests, or special customization instructions..."></textarea>
+            </div>
+
+          </div>
+
+          <div style="margin-top: 2rem; text-align: center;">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+              Submit Commission Request ✦
+            </button>
+            <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.75rem;">
+              * By default, submitting will open your email client with your commission details pre-formatted.
+            </p>
+          </div>
+        </form>
+
+        <!-- Animated Success State Container -->
+        <div class="form-success-message" id="formSuccessMessage">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎉</div>
+          <h3 style="color: var(--pastel-sage-dark); font-size: 1.6rem; margin-bottom: 0.5rem;">Commission Request Received!</h3>
+          <p style="color: var(--text-main); max-width: 540px; margin: 0 auto; line-height: 1.6;">
+            Thank you for reaching out to Cozy Yarn. Your email client will launch automatically to send your detailed inquiry directly to our studio inbox.
+          </p>
+          <div style="margin-top: 1.5rem;">
+            <a href="../index.html" class="btn btn-secondary btn-sm">Return to Store Homepage</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Cozy Yarn</h3>
+          <p>Handcrafted crochet plushies, cozy wearables, and digital PDF patterns brought to life with warm pastel magic.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#gallery">Shop Gallery</a></li>
+            <li><a href="../index.html#about">About Craft</a></li>
+            <li><a href="commission.html">Custom Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html#gallery">Amigurumi Plushies</a></li>
+            <li><a href="../index.html#gallery">PDF Patterns</a></li>
+            <li><a href="../index.html#gallery">Wearables</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Contact Studio</h4>
+          <p style="font-size: 0.9rem; color: #D5C7BD;">hello@cozyyarncrochet.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Cozy Yarn Handmade Studio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript Files -->
+  <script src="../js/main.js"></script>
+  <script src="../js/form.js"></script>
+</body>
+</html>

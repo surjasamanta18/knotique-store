@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Readymade Crochet Catalog — KNOTIQUE</title>
+  <meta name="description" content="Browse our complete collection of handcrafted crochet hair bows, keychains, everlasting flower bouquets, and cozy garlands.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Readymade Catalog — KNOTIQUE">
+  <meta property="og:description" content="Browse handmade crochet bows, keychains, bouquets, and room decor.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts Integration -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheets (Relative to /pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar" id="topHeader">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-wordmark" aria-label="Knotique Homepage">
+        <span class="brand-name">Knotique</span>
+        <span class="brand-subtitle">Handmade Crochet</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="shop.html#categories" class="nav-link">Collections</a></li>
+          <li><a href="bespoke.html" class="nav-link">Custom</a></li>
+          <li><a href="../index.html#handmade-story" class="nav-link">Our Story</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions Right -->
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search Catalog">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="accountBtn" aria-label="Customer Account">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </button>
+
+        <button class="cart-trigger-btn" id="cartTriggerBtn" aria-label="Open Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-badge" id="cartHeaderBadge">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 4rem 0 6rem;">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow-label">HANDMADE CATALOG</span>
+        <h2>Readymade Crochet Collection</h2>
+        <p>Hand-knotted bows, keychains, everlasting bouquets, and cozy garlands made in small batches.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs" id="categories" role="tablist" aria-label="Category Filters">
+        <button class="filter-tab-btn active" data-category="all" role="tab" aria-selected="true">All Pieces</button>
+        <button class="filter-tab-btn" data-category="bows" role="tab" aria-selected="false">Bows</button>
+        <button class="filter-tab-btn" data-category="keychains" role="tab" aria-selected="false">Keychains</button>
+        <button class="filter-tab-btn" data-category="bouquets" role="tab" aria-selected="false">Bouquets</button>
+        <button class="filter-tab-btn" data-category="garlands" role="tab" aria-selected="false">Garlands</button>
+      </div>
+
+      <!-- Catalog Product Grid (Populated dynamically via js/products.js) -->
+      <div class="products-grid" id="catalogProductsGrid"></div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">Knotique</span>
+          <p>A handmade crochet studio dedicated to slow craft. Hand-knotted bows, keychains, bouquets, and custom room decor made with organic yarns.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="shop.html">Shop Catalog</a></li>
+            <li><a href="bespoke.html">Custom Orders</a></li>
+            <li><a href="../index.html#handmade-story">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=bows">Hair & Bag Bows</a></li>
+            <li><a href="shop.html?category=keychains">Keychains & Charms</a></li>
+            <li><a href="shop.html?category=bouquets">Everlasting Flowers</a></li>
+            <li><a href="shop.html?category=garlands">Room Garlands</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Studio Contact</h4>
+          <p style="font-size: 0.9rem; color: var(--text-light);">hello@knotique.com</p>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Handmade with care in small batches.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> KNOTIQUE HANDMADE CROCHET. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SLIDE-OUT SHOPPING CART DRAWER COMPONENT
+       ========================================================================= -->
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping Bag Drawer">
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <h3>Shopping Bag</h3>
+        <button class="drawer-close-btn" id="cartDrawerCloseBtn" aria-label="Close Shopping Bag">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartDrawerItems"></div>
+
+      <div class="drawer-footer">
+        <div class="drawer-subtotal">
+          <span>Subtotal</span>
+          <span class="amount" id="cartSubtotalAmount">$0.00</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Taxes and shipping calculated at checkout.</p>
+        <button class="btn btn-solid" id="checkoutCtaBtn" style="width: 100%;" data-checkout-provider="stripe-payment-link">
+          Proceed to Checkout ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/products.js"></script>
+</body>
+</html>

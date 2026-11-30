@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Made Just For You — Custom Handmade Crochet — KNOTIQUE</title>
+  <meta name="description" content="Request a custom handmade crochet bow, flower bouquet, keychain, or garland tailored to your color palette and dimension preferences.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Made Just For You — Custom Crochet — KNOTIQUE">
+  <meta property="og:description" content="Custom handmade crochet ordering for accessories, bouquets, and home decor.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts Integration -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar" id="topHeader">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-wordmark" aria-label="Knotique Homepage">
+        <span class="brand-name">Knotique</span>
+        <span class="brand-subtitle">Handmade Crochet</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="shop.html#categories" class="nav-link">Collections</a></li>
+          <li><a href="bespoke.html" class="nav-link active">Custom</a></li>
+          <li><a href="../index.html#handmade-story" class="nav-link">Our Story</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions Right -->
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search Catalog">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="accountBtn" aria-label="Customer Account">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </button>
+
+        <button class="cart-trigger-btn" id="cartTriggerBtn" aria-label="Open Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-badge" id="cartHeaderBadge">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="bespoke-page">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow-label">BESPOKE STUDIO</span>
+        <h2>Made Just For You</h2>
+        <p>Have something special in mind? Choose your colours, size and details, and we'll create a piece especially for you.</p>
+      </div>
+
+      <div class="form-container-card">
+        <form id="bespokeForm" novalidate>
+          <div class="form-grid">
+
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="clientName" class="form-label">Full Name *</label>
+              <input type="text" id="clientName" class="form-control" placeholder="e.g. Victoria Sterling" required aria-required="true">
+              <span class="error-hint">Please enter your full name.</span>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label for="clientEmail" class="form-label">Email Address *</label>
+              <input type="email" id="clientEmail" class="form-control" placeholder="victoria@example.com" required aria-required="true">
+              <span class="error-hint">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label for="clientPhone" class="form-label">Phone Number (Optional)</label>
+              <input type="tel" id="clientPhone" class="form-control" placeholder="+1 (555) 019-2831">
+            </div>
+
+            <!-- Item Category -->
+            <div class="form-group">
+              <label for="itemCategory" class="form-label">Item Category *</label>
+              <select id="itemCategory" class="form-control" required aria-required="true">
+                <option value="" disabled selected>Select category...</option>
+                <option value="Hair Bows & Clips">Hair Bows & Clips</option>
+                <option value="Keychains & Bag Charms">Keychains & Bag Charms</option>
+                <option value="Flower Bouquets">Everlasting Flower Bouquets</option>
+                <option value="Room Garlands">Nursery & Room Garlands</option>
+                <option value="Custom Accessories">Other Custom Crochet Accessory</option>
+              </select>
+              <span class="error-hint">Please select an item category.</span>
+            </div>
+
+            <!-- Desired Size & Dimensions -->
+            <div class="form-group">
+              <label for="itemDimensions" class="form-label">Desired Size / Dimensions</label>
+              <input type="text" id="itemDimensions" class="form-control" placeholder="e.g. 6-inch bow, 12-stem bouquet, or 8-foot garland">
+            </div>
+
+            <!-- Color & Yarn Preference -->
+            <div class="form-group">
+              <label for="colorPreference" class="form-label">Color & Yarn Palette Preference *</label>
+              <input type="text" id="colorPreference" class="form-control" placeholder="e.g. Blush pink, Cream ivory & Sage green cotton" required aria-required="true">
+              <span class="error-hint">Please enter your color preferences.</span>
+            </div>
+
+            <!-- Occasion / Usage -->
+            <div class="form-group">
+              <label for="itemOccasion" class="form-label">Occasion / Usage</label>
+              <select id="itemOccasion" class="form-control">
+                <option value="Personal Everyday Wear">Personal Everyday Wear</option>
+                <option value="Birthday / Anniversary Gift">Birthday / Anniversary Gift</option>
+                <option value="Wedding / Party Favors">Wedding / Party Favors</option>
+                <option value="Nursery / Home Decor">Nursery / Home Decor</option>
+              </select>
+            </div>
+
+            <!-- Budget & Timeline -->
+            <div class="form-group">
+              <label for="budgetRange" class="form-label">Budget Tier</label>
+              <select id="budgetRange" class="form-control">
+                <option value="$25 - $50">$25 – $50 (Single bow or keychain)</option>
+                <option value="$50 - $100" selected>$50 – $100 (Garland or floral bundle)</option>
+                <option value="$100 - $200">$100 – $200 (Custom multi-item set)</option>
+                <option value="$200+">$200+ (Large event or wedding order)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="timeline" class="form-label">Target Delivery Timeline</label>
+              <select id="timeline" class="form-control">
+                <option value="Flexible (Standard 2-3 weeks)">Flexible (Standard 2–3 weeks)</option>
+                <option value="Rush (Within 10 days)">Rush (Within 10 days)</option>
+                <option value="Specific Event Date">Specific Event Date</option>
+              </select>
+            </div>
+
+            <!-- Reference Photo File Dropzone -->
+            <div class="form-group full-width">
+              <label for="referencePhoto" class="form-label">Reference Image / Color Inspiration (Optional)</label>
+              <div class="file-dropzone">
+                <input type="file" id="referencePhoto" accept="image/*">
+                <p style="font-size: 0.88rem; color: var(--text-main); font-weight: 600;">Click or Drag Photo Here</p>
+                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">PNG, JPG up to 10MB</p>
+              </div>
+            </div>
+
+            <!-- Special Notes -->
+            <div class="form-group full-width">
+              <label for="specialNotes" class="form-label">Custom Fitting & Special Instructions</label>
+              <textarea id="specialNotes" class="form-control" rows="4" placeholder="Note clip types (e.g. alligator clip vs tie string), flower types (tulips, daisies, lavender), or personalized tag text..."></textarea>
+            </div>
+
+          </div>
+
+          <div style="margin-top: 2.5rem; text-align: center;">
+            <button type="submit" class="btn btn-solid" style="padding: 1.1rem 3rem;">
+              Create Something Custom →
+            </button>
+            <p style="font-size: 0.78rem; color: var(--text-light); margin-top: 0.85rem;">
+              * Submitting opens a pre-formatted email draft launching your email client directly to the Knotique studio team.
+            </p>
+          </div>
+        </form>
+
+        <!-- Success Confirmation Container -->
+        <div class="form-success-box" id="bespokeSuccessBox">
+          <span class="eyebrow-label">INQUIRY RECEIVED</span>
+          <h3 style="margin: 0.5rem 0 1rem;">Custom Order Inquiry Sent</h3>
+          <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto 1.5rem; font-size: 0.95rem;">
+            Your email application has launched with your custom order details. Our studio artisan will review your palette and follow up within 24 hours.
+          </p>
+          <a href="../index.html" class="btn btn-outline btn-sm">Return to Studio Homepage</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">Knotique</span>
+          <p>A handmade crochet studio dedicated to slow craft. Hand-knotted bows, keychains, bouquets, and custom room decor made with organic yarns.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="shop.html">Shop Catalog</a></li>
+            <li><a href="bespoke.html">Custom Orders</a></li>
+            <li><a href="../index.html#handmade-story">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=bows">Hair & Bag Bows</a></li>
+            <li><a href="shop.html?category=keychains">Keychains & Charms</a></li>
+            <li><a href="shop.html?category=bouquets">Everlasting Flowers</a></li>
+            <li><a href="shop.html?category=garlands">Room Garlands</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Studio Contact</h4>
+          <p style="font-size: 0.9rem; color: var(--text-light);">hello@knotique.com</p>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Handmade with care in small batches.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> KNOTIQUE HANDMADE CROCHET. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SLIDE-OUT SHOPPING CART DRAWER COMPONENT
+       ========================================================================= -->
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping Bag Drawer">
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <h3>Shopping Bag</h3>
+        <button class="drawer-close-btn" id="cartDrawerCloseBtn" aria-label="Close Shopping Bag">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartDrawerItems"></div>
+
+      <div class="drawer-footer">
+        <div class="drawer-subtotal">
+          <span>Subtotal</span>
+          <span class="amount" id="cartSubtotalAmount">$0.00</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Taxes and shipping calculated at checkout.</p>
+        <button class="btn btn-solid" id="checkoutCtaBtn" style="width: 100%;" data-checkout-provider="stripe-payment-link">
+          Proceed to Checkout ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/form.js"></script>
+</body>
+</html>
