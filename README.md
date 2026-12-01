@@ -28,6 +28,8 @@ knotique-store/
         └── Gallery placeholders
 ```
 
+For the design decisions, catalog conventions, and implementation limits distilled from the original project checklist, see [Project Notes](docs/project-notes.md).
+
 ## Run locally
 
 The product catalog is loaded with `fetch`, so serve the repository over HTTP rather than opening an HTML file directly:
@@ -42,7 +44,7 @@ Open [http://localhost:8000](http://localhost:8000). Stop the server with Ctrl+C
 
 Edit `data/products.json` to add or update catalog items. Each product should include the fields used by the storefront: `id`, `name`, `descriptor`, `price`, `category`, `subCategory`, `image`, `description`, `variants`, `inStock`, `featured`, `dateAdded`, `isBestseller`, and `mood`.
 
-Put product illustrations in `assets/images/` and use a repository-relative path such as `"assets/images/heirloom-bow.svg"` for `image`. Use the lowercase category keys `bows`, `keychains`, `bouquets`, or `garlands` in `subCategory` to match the shop filters. The homepage automatically selects new arrivals, featured items, and bestsellers from the product data.
+Put product illustrations in `assets/images/` and use a repository-relative path such as `"assets/images/heirloom-bow.svg"` for `image`. Use the lowercase category keys `bows`, `keychains`, `bouquets`, or `garlands` in `subCategory` to match the shop filters. The homepage selects up to four new arrivals and bestsellers from the product data. Its Heirloom Bow editorial spotlight is currently static; the `featured` field is not used to render a dynamic homepage grid.
 
 ## Current functionality and limits
 
