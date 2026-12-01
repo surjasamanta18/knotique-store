@@ -135,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const category = $('productCategory').value;
     const file = $('productImage').files[0];
     const isPublished = $('productPublished').checked;
+    const wasEditing = Boolean(editingProduct);
 
     if (name.length < 2 || name.length > 100) return setMessage('productMessage', 'Product name must be between 2 and 100 characters.', 'error');
     if (!Number.isFinite(price) || price <= 0) return setMessage('productMessage', 'Enter a valid price greater than zero.', 'error');
@@ -187,13 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
         await db.storage.from('product-images').remove([editingProduct.image_path]);
       }
       resetProductForm();
-      setMessage('productMessage', editingProduct ? 'Product updated.' : 'Product saved.', 'success');
+      setMessage('productMessage', wasEditing ? 'Product updated.' : 'Product saved.', 'success');
       await loadSellerProducts();
     } catch (error) {
       setMessage('productMessage', friendlyError(error), 'error');
     } finally {
       button.disabled = false;
-      button.textContent = editingProduct ? 'Save changes' : 'Publish product';
+      button.textContent = wasEditing ? 'Save changes' : 'Publish product';
     }
   }
 
