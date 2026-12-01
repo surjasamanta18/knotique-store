@@ -19,14 +19,16 @@ document.addEventListener('DOMContentLoaded', () => {
     googleButton.disabled = true;
     googleButton.classList.add('is-loading');
     setMessage('Connecting to Google…');
-    const { error } = await db.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: window.location.origin + window.location.pathname,
-        queryParams: { prompt: 'select_account' }
-      }
-    });
-    if (error) {
+    try {
+      const { error } = await db.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+          queryParams: { prompt: 'select_account' }
+        }
+      });
+      if (error) throw error;
+    } catch (error) {
       setMessage(friendlyError(error), 'error');
       googleButton.disabled = false;
       googleButton.classList.remove('is-loading');
