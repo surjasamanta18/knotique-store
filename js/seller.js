@@ -9,14 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const $ = id => document.getElementById(id);
-  let authMode = 'login';
   let currentUser = null;
   let editingProduct = null;
   let sellerProducts = [];
 
-  $('showLoginBtn').addEventListener('click', () => setAuthMode('login'));
-  $('showSignupBtn').addEventListener('click', () => setAuthMode('signup'));
-  $('authForm').addEventListener('submit', handleAuth);
   $('googleSignInBtn').addEventListener('click', handleGoogleSignIn);
   $('signOutBtn').addEventListener('click', async () => {
     const { error } = await db.auth.signOut();
@@ -36,19 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     currentUser = data?.session?.user || null;
     renderAccountState();
   });
-
-  function setAuthMode(mode) {
-    authMode = mode;
-    $('showLoginBtn').classList.toggle('active', mode === 'login');
-    $('showSignupBtn').classList.toggle('active', mode === 'signup');
-    $('authHeading').textContent = mode === 'login' ? 'Welcome back' : 'Create your seller account';
-    $('authDescription').textContent = mode === 'login'
-      ? 'Sign in to manage your products.'
-      : 'Create an account to start listing your handmade products.';
-    $('authSubmitBtn').textContent = mode === 'login' ? 'Sign in' : 'Create seller account';
-    $('authPassword').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
-    setMessage('authMessage', '');
-  }
 
   async function handleGoogleSignIn() {
     const button = $('googleSignInBtn');
@@ -70,37 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
       setMessage('authMessage', friendlyError(error), 'error');
       button.disabled = false;
       button.classList.remove('is-loading');
-    }
-  }
-
-  async function handleAuth(event) {
-    event.preventDefault();
-    const email = $('authEmail').value.trim();
-    const password = $('authPassword').value;
-    const button = $('authSubmitBtn');
-    button.disabled = true;
-    button.textContent = authMode === 'login' ? 'Signing in…' : 'Creating account…';
-    setMessage('authMessage', '');
-
-    try {
-      if (authMode === 'login') {
-        const { error } = await db.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        setMessage('authMessage', 'Signed in successfully.', 'success');
-      } else {
-        const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
-        if (error) throw error;
-        if (!data.session) {
-          setMessage('authMessage', 'Account created. Check your email for the confirmation link, then return here to sign in.', 'success');
-        } else {
-          setMessage('authMessage', 'Your seller account is ready.', 'success');
-        }
-      }
-    } catch (error) {
-      setMessage('authMessage', friendlyError(error), 'error');
-    } finally {
-      button.disabled = false;
-      button.textContent = authMode === 'login' ? 'Sign in' : 'Create seller account';
     }
   }
 
