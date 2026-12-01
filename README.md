@@ -42,7 +42,7 @@ Open [http://localhost:8000](http://localhost:8000). Stop the server with Ctrl+C
 
 ## Edit products
 
-Edit `data/products.json` to add or update catalog items. Each product should include the fields used by the storefront: `id`, `name`, `descriptor`, `price`, `category`, `subCategory`, `image`, `description`, `variants`, `inStock`, `featured`, `dateAdded`, `isBestseller`, and `mood`.
+Edit `data/products.json` to add or update catalog items. Every current product record includes `id`, `name`, `descriptor`, `price`, `category`, `subCategory`, `type`, `image`, `description`, `variants`, `inStock`, `featured`, `dateAdded`, `isBestseller`, and `mood`. Keep each field's existing JSON type when editing the data; `type` is currently `"single"` and is retained in the catalog schema, though the product renderer does not currently use it.
 
 Put product illustrations in `assets/images/` and use a repository-relative path such as `"assets/images/heirloom-bow.svg"` for `image`. Use the lowercase category keys `bows`, `keychains`, `bouquets`, or `garlands` in `subCategory` to match the shop filters. The homepage selects up to four new arrivals and bestsellers from the product data. Its Heirloom Bow editorial spotlight is currently static; the `featured` field is not used to render a dynamic homepage grid.
 
