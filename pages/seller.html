@@ -45,12 +45,8 @@
       <section class="seller-panel" id="authPanel">
         <div class="seller-panel-heading">
           <span class="eyebrow-label">YOUR STUDIO ACCOUNT</span>
-          <h2 id="authHeading">Welcome back</h2>
-          <p id="authDescription">Sign in to manage your products, or create a seller account.</p>
-        </div>
-        <div class="seller-auth-tabs" role="tablist" aria-label="Account action">
-          <button type="button" class="seller-tab active" id="showLoginBtn">Sign in</button>
-          <button type="button" class="seller-tab" id="showSignupBtn">Create account</button>
+          <h2 id="authHeading">Continue with Google</h2>
+          <p id="authDescription">Create a seller account or sign in securely with your Google account.</p>
         </div>
         <button type="button" class="seller-google-btn" id="googleSignInBtn">
           <svg aria-hidden="true" viewBox="0 0 48 48" width="20" height="20">
@@ -61,18 +57,6 @@
           </svg>
           <span>Continue with Google</span>
         </button>
-        <div class="seller-auth-divider"><span>or continue with email</span></div>
-        <form id="authForm" class="seller-form">
-          <label class="seller-field">
-            <span>Email address</span>
-            <input class="form-control" type="email" id="authEmail" autocomplete="email" required maxlength="254">
-          </label>
-          <label class="seller-field">
-            <span>Password</span>
-            <input class="form-control" type="password" id="authPassword" autocomplete="current-password" required minlength="8" maxlength="72">
-          </label>
-          <button class="btn btn-solid" id="authSubmitBtn" type="submit">Sign in</button>
-        </form>
         <p class="seller-message" id="authMessage" role="status" aria-live="polite"></p>
       </section>
 
