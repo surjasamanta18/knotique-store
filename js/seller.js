@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (error) throw error;
         setMessage('authMessage', 'Signed in successfully.', 'success');
       } else {
-        const { data, error } = await db.auth.signUp({ email, password });
+        const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
         if (error) throw error;
         if (!data.session) {
           setMessage('authMessage', 'Account created. Check your email for the confirmation link, then return here to sign in.', 'success');
