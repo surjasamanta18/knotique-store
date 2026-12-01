@@ -208,7 +208,7 @@ function renderProducts(items, container) {
       <div class="card-content">
         <h3 class="card-title">${escapeHTML(product.name)}</h3>
         <p class="card-descriptor">${escapeHTML(product.descriptor || 'Handmade to order')}</p>
-        <div class="card-price">$${product.price.toFixed(2)}</div>
+        <div class="card-price">₹${new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price)}</div>
 
         ${swatchHTML ? `<div class="variant-selection-box">${swatchHTML}</div>` : ''}
 
