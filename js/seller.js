@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <img src="${escapeHTML(imageUrl)}" alt="" loading="lazy">
         <div class="seller-product-info">
           <strong>${escapeHTML(product.name)}</strong>
-          <small>$${Number(product.price).toFixed(2)} · ${escapeHTML(categoryLabel(product.category))}</small>
+          <small>₹${new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(product.price))} · ${escapeHTML(categoryLabel(product.category))}</small>
           <span class="seller-product-status">${product.is_published ? 'Published' : 'Draft'}</span>
         </div>
         <div class="seller-product-actions">
