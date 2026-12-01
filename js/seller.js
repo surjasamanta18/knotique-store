@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('showLoginBtn').addEventListener('click', () => setAuthMode('login'));
   $('showSignupBtn').addEventListener('click', () => setAuthMode('signup'));
   $('authForm').addEventListener('submit', handleAuth);
+  $('googleSignInBtn').addEventListener('click', handleGoogleSignIn);
   $('signOutBtn').addEventListener('click', async () => {
     const { error } = await db.auth.signOut();
     if (error) setMessage('productMessage', error.message, 'error');
@@ -47,6 +48,29 @@ document.addEventListener('DOMContentLoaded', () => {
     $('authSubmitBtn').textContent = mode === 'login' ? 'Sign in' : 'Create seller account';
     $('authPassword').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     setMessage('authMessage', '');
+  }
+
+  async function handleGoogleSignIn() {
+    const button = $('googleSignInBtn');
+    button.disabled = true;
+    button.classList.add('is-loading');
+    setMessage('authMessage', 'Connecting to Google…');
+
+    try {
+      const { error } = await db.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+          queryParams: { prompt: 'select_account' }
+        }
+      });
+      if (error) throw error;
+      // Supabase redirects the browser to Google when OAuth starts successfully.
+    } catch (error) {
+      setMessage('authMessage', friendlyError(error), 'error');
+      button.disabled = false;
+      button.classList.remove('is-loading');
+    }
   }
 
   async function handleAuth(event) {
