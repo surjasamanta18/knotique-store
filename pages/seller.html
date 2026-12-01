@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Knotique as a seller and manage your handmade product listings.">
+  <title>Seller Studio — KNOTIQUE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/seller.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-wordmark" aria-label="Knotique Homepage">
+        <span class="brand-name">Knotique</span>
+        <span class="brand-subtitle">Handmade Crochet</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="seller.html" class="nav-link active">Seller Studio</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="seller-page">
+    <div class="container seller-container">
+      <div class="section-header">
+        <span class="eyebrow-label">KNOTIQUE MARKETPLACE</span>
+        <h1>Seller Studio</h1>
+        <p>Share your handmade work with the Knotique community.</p>
+      </div>
+
+      <section class="seller-panel" id="authPanel">
+        <div class="seller-panel-heading">
+          <span class="eyebrow-label">YOUR STUDIO ACCOUNT</span>
+          <h2 id="authHeading">Welcome back</h2>
+          <p id="authDescription">Sign in to manage your products, or create a seller account.</p>
+        </div>
+        <div class="seller-auth-tabs" role="tablist" aria-label="Account action">
+          <button type="button" class="seller-tab active" id="showLoginBtn">Sign in</button>
+          <button type="button" class="seller-tab" id="showSignupBtn">Create account</button>
+        </div>
+        <form id="authForm" class="seller-form">
+          <label class="seller-field">
+            <span>Email address</span>
+            <input class="form-control" type="email" id="authEmail" autocomplete="email" required maxlength="254">
+          </label>
+          <label class="seller-field">
+            <span>Password</span>
+            <input class="form-control" type="password" id="authPassword" autocomplete="current-password" required minlength="8" maxlength="72">
+          </label>
+          <button class="btn btn-solid" id="authSubmitBtn" type="submit">Sign in</button>
+        </form>
+        <p class="seller-message" id="authMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="seller-dashboard" id="dashboardPanel" hidden>
+        <div class="seller-dashboard-top">
+          <div>
+            <span class="eyebrow-label">SELLER DASHBOARD</span>
+            <h2>Your products</h2>
+            <p id="sellerEmailLabel" class="seller-muted"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="signOutBtn">Sign out</button>
+        </div>
+
+        <div class="seller-dashboard-grid">
+          <section class="seller-panel seller-editor-panel">
+            <div class="seller-panel-heading">
+              <span class="eyebrow-label">PRODUCT EDITOR</span>
+              <h2 id="productFormHeading">Add a product</h2>
+              <p>Use clear photos and accurate details so customers know what they're buying.</p>
+            </div>
+            <form id="productForm" class="seller-form">
+              <label class="seller-field">
+                <span>Product name</span>
+                <input class="form-control" id="productName" required minlength="2" maxlength="100" placeholder="e.g. Crochet sunflower bouquet">
+              </label>
+              <label class="seller-field">
+                <span>Price (USD)</span>
+                <input class="form-control" id="productPrice" type="number" min="0.01" max="99999999" step="0.01" required placeholder="e.g. 24.00">
+              </label>
+              <label class="seller-field">
+                <span>Category</span>
+                <select class="form-control" id="productCategory" required>
+                  <option value="bows">Bows</option>
+                  <option value="keychains">Keychains</option>
+                  <option value="bouquets">Bouquets</option>
+                  <option value="garlands">Garlands</option>
+                  <option value="other">Other handmade</option>
+                </select>
+              </label>
+              <label class="seller-field">
+                <span>Description</span>
+                <textarea class="form-control" id="productDescription" rows="4" maxlength="2000" placeholder="Describe materials, size, colours and details."></textarea>
+              </label>
+              <label class="seller-field">
+                <span>Product photo (JPEG, PNG, WebP or AVIF; max 5 MB)</span>
+                <input class="form-control seller-file-input" id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+                <small class="seller-muted" id="imageHelp">Choose one clear product photo. A photo is required for new products.</small>
+              </label>
+              <label class="seller-publish-toggle">
+                <input type="checkbox" id="productPublished" checked>
+                <span><strong>Publish product</strong><small>Published products can appear in the public shop.</small></span>
+              </label>
+              <div class="seller-form-actions">
+                <button class="btn btn-solid" type="submit" id="saveProductBtn">Publish product</button>
+                <button class="btn btn-outline" type="button" id="cancelEditBtn" hidden>Cancel edit</button>
+              </div>
+              <p class="seller-message" id="productMessage" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="seller-list-panel">
+            <div class="seller-list-heading">
+              <div>
+                <span class="eyebrow-label">YOUR INVENTORY</span>
+                <h2>Manage listings</h2>
+              </div>
+              <span class="seller-count" id="productCount">0 products</span>
+            </div>
+            <div id="sellerProductsList" class="seller-products-list">
+              <p class="seller-muted">Loading your products…</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><p>&copy; <span id="currentYear">2026</span> KNOTIQUE HANDMADE CROCHET.</p></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/seller.js"></script>
+</body>
+</html>
