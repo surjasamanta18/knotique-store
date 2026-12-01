@@ -1,33 +1,61 @@
-# Editorial Resort Photography Guidelines
+# Knotique Handmade Crochet
 
-This folder contains image assets for the **Editorial Resort & Intimates** storefront.
+Knotique is a static storefront for handmade crochet accessories and home decor. It includes a product catalog, category and mood filters, a browser-persisted shopping bag, and a custom-order inquiry form.
 
-## Brand Photography Vision
-The aesthetic of this brand is **restrained, sun-drenched, high-end editorial resort-wear and intimate apparel** — comparable to luxury swimwear and lingerie labels. 
+## Project structure
 
-Strictly avoid:
-- Craft-fair or DIY product photography
-- Busy or cluttered studio backgrounds
-- Flat non-editorial product shots on harsh white backgrounds
+```text
+knotique-store/
+├── index.html
+├── pages/
+│   ├── shop.html
+│   └── bespoke.html
+├── css/
+│   ├── style.css
+│   └── responsive.css
+├── js/
+│   ├── main.js
+│   ├── cart.js
+│   ├── products.js
+│   └── form.js
+├── data/
+│   └── products.json
+└── assets/
+    └── images/
+        ├── Crochet product illustrations
+        ├── Category tiles
+        ├── Homepage and story illustrations
+        └── Gallery placeholders
+```
 
-Recommended photoshoot styles:
-1. **Natural Sunlit Beach / Coastline:** Warm golden hour lighting, sandy dunes, sea spray, textured linen backdrops.
-2. **Architectural Studio:** Minimalist concrete, travertine stone, unbleached canvas, natural palm shadows.
-3. **Aspect Ratios:**
-   - **Hero Lookbook Images:** 16:9 or 21:9 full-bleed horizontal (e.g. 1920x1080 px or 2560x1440 px).
-   - **Product Catalog Cards:** 3:4 vertical editorial aspect ratio (e.g. 900x1200 px).
+For the design decisions, catalog conventions, and implementation limits distilled from the original project checklist, see [Project Notes](docs/project-notes.md).
 
-## Expected Product Image Assets
+## Run locally
 
-Replace default SVG illustrations with high-resolution `.jpg` or `.webp` files:
+The product catalog is loaded with `fetch`, so serve the repository over HTTP rather than opening an HTML file directly:
 
-- `hero-lookbook.svg` / `hero-lookbook.jpg` (Full-bleed hero banner)
-- `sienna-set.svg` (3:4 ratio - 900x1200 px)
-- `amalfi-top.svg` (3:4 ratio - 900x1200 px)
-- `dune-bottom.svg` (3:4 ratio - 900x1200 px)
-- `paloma-set.svg` (3:4 ratio - 900x1200 px)
-- `olive-bralette.svg` (3:4 ratio - 900x1200 px)
-- `solis-set.svg` (3:4 ratio - 900x1200 px)
-- `bone-shorts.svg` (3:4 ratio - 900x1200 px)
-- `capri-top.svg` (3:4 ratio - 900x1200 px)
-- `philosophy-lookbook.svg` (1:1 ratio - 1000x1000 px)
+```sh
+python3 -m http.server 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). Stop the server with Ctrl+C.
+
+## Edit products
+
+Edit `data/products.json` to add or update catalog items. Every current product record includes `id`, `name`, `descriptor`, `price`, `category`, `subCategory`, `type`, `image`, `description`, `variants`, `inStock`, `featured`, `dateAdded`, `isBestseller`, and `mood`. Keep each field's existing JSON type when editing the data; `type` is currently `"single"` and is retained in the catalog schema, though the product renderer does not currently use it.
+
+Put product illustrations in `assets/images/` and use a repository-relative path such as `"assets/images/heirloom-bow.svg"` for `image`. Use the lowercase category keys `bows`, `keychains`, `bouquets`, or `garlands` in `subCategory` to match the shop filters. The homepage selects up to four new arrivals and bestsellers from the product data. Its Heirloom Bow editorial spotlight is currently static; the `featured` field is not used to render a dynamic homepage grid.
+
+## Current functionality and limits
+
+- The shop renders products from `data/products.json` and supports category and mood query filters.
+- The shopping bag supports variants, quantity changes, removal, subtotal display, and `localStorage` persistence in the current browser.
+- Checkout is only a demonstration hook; no payment provider or order processing is configured.
+- The bespoke form validates required fields and opens a prefilled email draft. The optional reference image is not uploaded or attached.
+- Search and customer-account controls are placeholders. The newsletter form only displays a confirmation message.
+- The homepage process section uses the existing Knotique illustration as a fallback; no process video is included.
+- Homepage gallery images and customer quotes are illustrative placeholders, not actual customer submissions.
+
+## Deployment
+
+This is a static site and needs no build step or backend. To publish it, configure the chosen static host to serve the repository root as the site root so `index.html`, `pages/`, `css/`, `js/`, `data/`, and `assets/` remain together. For GitHub Pages, select the intended branch and repository root in the repository's Pages settings, then verify the published homepage and shop URLs. Do not publish directly from a review branch unless that is the intended production source.

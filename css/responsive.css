@@ -7,6 +7,14 @@
    1. MOBILE BREAKPOINT (Under 768px)
    -------------------------------------------------------------------------- */
 @media (max-width: 767.98px) {
+  .nav-actions {
+    gap: 0.4rem;
+  }
+
+  .nav-actions #accountBtn {
+    display: none;
+  }
+
   .mobile-menu-btn {
     display: block;
   }
@@ -103,6 +111,12 @@
   /* Bespoke Form */
   .form-container-card {
     padding: 2rem 1.25rem;
+  }
+
+  .bespoke-page form [type="submit"] {
+    max-width: 100%;
+    padding-inline: 1.25rem !important;
+    white-space: normal;
   }
 
   .form-grid {

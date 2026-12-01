@@ -4,104 +4,45 @@
  * desktop Quick Add + affordances, mobile persistent buttons, and URL query parameter filtering.
  */
 
-const LOCAL_PRODUCTS_FALLBACK = [
-  {
-    "id": "knot-001",
-    "name": "The Heirloom Velvet Crochet Bow",
-    "descriptor": "Handmade to order with organic cotton & velvet ribbon trim",
-    "price": 28.00,
-    "category": "Bows",
-    "subCategory": "bows",
-    "type": "single",
-    "image": "assets/images/heirloom-bow.svg",
-    "description": "A classic handmade crochet bow featuring delicate scalloped edging and a soft velvet center tie.",
-    "variants": { "color": ["Blush Pink", "Cream Ivory", "Sage Green"], "size": ["Standard", "Large"] },
-    "inStock": true,
-    "featured": true,
-    "dateAdded": "2026-08-25",
-    "isBestseller": true,
-    "mood": ["For Her", "For Everyday", "For Gifting"]
-  },
-  {
-    "id": "knot-002",
-    "name": "Mini Daisy Bloom Crochet Keychain",
-    "descriptor": "Hand-stitched cotton bloom with vintage brass ring",
-    "price": 18.00,
-    "category": "Keychains",
-    "subCategory": "keychains",
-    "type": "single",
-    "image": "assets/images/daisy-keychain.svg",
-    "description": "Charming hand-crocheted daisy keychain crafted with durable organic cotton yarn and a sturdy brass keyring.",
-    "variants": { "color": ["Sunflower Yellow", "Blush Pink", "Lavender"] },
-    "inStock": true,
-    "featured": true,
-    "dateAdded": "2026-08-20",
-    "isBestseller": true,
-    "mood": ["For Everyday", "For Gifting"]
-  },
-  {
-    "id": "knot-003",
-    "name": "Forever Wildflower & Lavender Bouquet",
-    "descriptor": "6-stem everlasting handcrafted crochet floral bundle",
-    "price": 65.00,
-    "category": "Bouquets",
-    "subCategory": "bouquets",
-    "type": "single",
-    "image": "assets/images/wildflower-bouquet.svg",
-    "description": "An everlasting bouquet of 6 hand-stitched stems including lavender sprigs and chamomile daisies.",
-    "variants": { "style": ["Wildflower Mix", "Pastel Rose Mix", "Warm Terracotta Mix"] },
-    "inStock": true,
-    "featured": true,
-    "dateAdded": "2026-08-28",
-    "isBestseller": true,
-    "mood": ["For Her", "For Gifting", "Made-to-Order"]
-  },
-  {
-    "id": "knot-004",
-    "name": "Pastel Blossom Nursery & Room Garland",
-    "descriptor": "6-foot soft cotton thread garland with 12 crocheted flowers",
-    "price": 48.00,
-    "category": "Garlands",
-    "subCategory": "garlands",
-    "type": "single",
-    "image": "assets/images/blossom-garland.svg",
-    "description": "A dreamy 6-foot garland featuring 12 individually crocheted blossoms and wooden spacer beads.",
-    "variants": { "length": ["6 Feet (12 flowers)", "9 Feet (18 flowers)"] },
-    "inStock": true,
-    "featured": false,
-    "dateAdded": "2026-08-10",
-    "isBestseller": false,
-    "mood": ["For Everyday", "Made-to-Order"]
-  }
-];
-
 let catalogProducts = [];
 const activeCardSelections = {};
+const productScriptUrl = new URL(document.currentScript.src, document.baseURI);
+const productRootUrl = new URL('../', productScriptUrl);
+const productDataUrl = new URL('data/products.json', productRootUrl);
 
 document.addEventListener('DOMContentLoaded', () => {
   fetchCatalog();
 });
 
 /**
- * Fetch product data with fallback & parse URL query filters
+ * Fetch product data and parse URL query filters
  */
 async function fetchCatalog() {
   try {
-    const res = await fetch('../data/products.json').catch(() => fetch('data/products.json'));
-    if (!res.ok) throw new Error('HTTP Error');
-    catalogProducts = await res.json();
-  } catch (e) {
-    console.warn('Using local fallback dataset:', e);
-    catalogProducts = LOCAL_PRODUCTS_FALLBACK;
-  }
+    const response = await fetch(productDataUrl);
+    if (!response.ok) {
+      throw new Error(`Product data request failed with HTTP ${response.status}`);
+    }
 
-  // Adjust relative image paths if inside /pages/
-  const isInsidePagesFolder = window.location.pathname.includes('/pages/');
-  if (isInsidePagesFolder) {
-    catalogProducts = catalogProducts.map(p => ({
-      ...p,
-      image: p.image.startsWith('../') ? p.image : `../${p.image}`
+    const products = await response.json();
+    if (!Array.isArray(products)) {
+      throw new Error('Product data must be a JSON array');
+    }
+
+    catalogProducts = products.map(product => ({
+      ...product,
+      image: new URL(product.image, productRootUrl).href
     }));
+  } catch (error) {
+    console.error('Unable to load the Knotique product catalog:', error);
+    document.querySelectorAll('.products-grid').forEach(grid => {
+      grid.innerHTML = `
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">
+          The product catalog could not be loaded. Please try again later.
+        </p>
+      `;
+    });
+    return;
   }
 
   initCatalogRender();
@@ -293,15 +234,21 @@ function initCategoryTabs() {
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const category = tab.getAttribute('data-category');
-
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+      setActiveCategoryTab(category);
 
       const catalogGrid = document.getElementById('catalogProductsGrid');
       if (!catalogGrid) return;
 
       filterCatalog(category);
     });
+  });
+}
+
+function setActiveCategoryTab(category) {
+  document.querySelectorAll('.filter-tab-btn').forEach(tab => {
+    const isActive = tab.getAttribute('data-category') === category;
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
   });
 }
 
@@ -335,18 +282,18 @@ function applyURLQueryFilters() {
   if (!catalogGrid) return;
 
   if (categoryParam) {
-    // Highlight category tab
     const tabs = document.querySelectorAll('.filter-tab-btn');
-    tabs.forEach(tab => {
-      if (tab.getAttribute('data-category') === categoryParam.toLowerCase()) {
-        tab.classList.add('active');
-      } else {
-        tab.classList.remove('active');
-      }
-    });
-
-    filterCatalog(categoryParam);
+    const normalizedCategory = categoryParam.toLowerCase();
+    const hasCategory = [...tabs].some(tab => tab.getAttribute('data-category') === normalizedCategory);
+    if (hasCategory) {
+      setActiveCategoryTab(normalizedCategory);
+      filterCatalog(normalizedCategory);
+    } else {
+      setActiveCategoryTab('all');
+      filterCatalog('all');
+    }
   } else if (moodParam) {
+    setActiveCategoryTab(null);
     const formattedMood = moodParam.replace(/-/g, ' ').toLowerCase();
     const filtered = catalogProducts.filter(p => 
       p.mood && p.mood.some(m => m.toLowerCase() === formattedMood)
