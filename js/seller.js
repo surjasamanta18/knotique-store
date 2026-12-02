@@ -13,11 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let editingProduct = null;
   let sellerProducts = [];
 
-  let pendingPhone='';
-  $('sellerPhoneForm').addEventListener('submit',sendSellerOtp);
+  let pendingEmail='';
+  $('sellerEmailForm').addEventListener('submit',sendSellerOtp);
   $('sellerOtpForm').addEventListener('submit',verifySellerOtp);
   $('sellerResendOtpBtn').addEventListener('click',sendSellerOtp);
-  $('sellerChangePhoneBtn').addEventListener('click',()=>{$('sellerOtpForm').hidden=true;$('sellerPhoneForm').hidden=false;setMessage('authMessage','');});
+  $('sellerChangeEmailBtn').addEventListener('click',()=>{$('sellerOtpForm').hidden=true;$('sellerEmailForm').hidden=false;setMessage('authMessage','');});
   $('signOutBtn').addEventListener('click', async () => {
     const { error } = await db.auth.signOut();
     if (error) setMessage('productMessage', error.message, 'error');
@@ -39,20 +39,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function sendSellerOtp(e){
     e?.preventDefault();const b=$('sellerSendOtpBtn');b.disabled=true;
-    try{pendingPhone=normalizePhone($('sellerPhone').value);const {error}=await db.auth.signInWithOtp({phone:pendingPhone,options:{shouldCreateUser:true}});if(error)throw error;$('sellerPhoneForm').hidden=true;$('sellerOtpForm').hidden=false;$('sellerOtp').focus();setMessage('authMessage','OTP sent. Check your SMS messages.');}
+    try{pendingEmail=normalizeEmail($('sellerEmail').value);const {error}=await db.auth.signInWithOtp({email:pendingEmail,options:{shouldCreateUser:true}});if(error)throw error;$('sellerEmailForm').hidden=true;$('sellerOtpForm').hidden=false;$('sellerOtp').focus();setMessage('authMessage','Code sent. Check your email inbox and spam folder.');}
     catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
   }
   async function verifySellerOtp(e){
     e.preventDefault();const b=$('sellerVerifyOtpBtn'),token=$('sellerOtp').value.trim();if(!/^\d{6}$/.test(token))return setMessage('authMessage','Enter the 6-digit code.','error');b.disabled=true;
-    try{const {data,error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});if(error)throw error;if(!data.user)throw new Error('No account returned. Please try again.');const {error:roleError}=await db.from('account_roles').insert({user_id:data.user.id,role:'seller'});if(roleError&&roleError.code!=='23505')throw roleError;currentUser=data.user;await renderAccountState();setMessage('authMessage','Seller Studio is ready.','success');}
+    try{const {data,error}=await db.auth.verifyOtp({email:pendingEmail,token,type:'email'});if(error)throw error;if(!data.user)throw new Error('No account returned. Please try again.');const {error:roleError}=await db.from('account_roles').insert({user_id:data.user.id,role:'seller'});if(roleError&&roleError.code!=='23505')throw roleError;currentUser=data.user;await renderAccountState();setMessage('authMessage','Seller Studio is ready.','success');}
     catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
   }
-  function normalizePhone(v){let p=v.trim().replace(/[\s()-]/g,'');if(/^\d{10}$/.test(p))p='+91'+p;if(!/^\\+[1-9]\d{7,14}$/.test(p))throw new Error('Enter a valid number with country code, e.g. +91 98765 43210.');return p;}
+  function normalizeEmail(v){const e=v.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))throw new Error('Enter a valid email address.');return e;}
   async function renderAccountState() {
     $('authPanel').hidden = Boolean(currentUser);
     $('dashboardPanel').hidden = !currentUser;
     if (!currentUser) return;
-    $('sellerEmailLabel').textContent = currentUser.phone || 'Phone verified';
+    $('sellerEmailLabel').textContent = currentUser.email || 'Email verified';
     const { error: roleError } = await db.from('account_roles').insert({ user_id: currentUser.id, role: 'seller' });
     if (roleError && roleError.code !== '23505') setMessage('authMessage', 'Seller profile setup failed.', 'error');
     await loadSellerProducts();
