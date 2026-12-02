@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let authMode = 'signup';
   $('sellerAuthForm').addEventListener('submit', submitSellerAuth);
+  $('sellerGoogleBtn').addEventListener('click', signInSellerWithGoogle);
   $('sellerAuthToggleBtn').addEventListener('click', toggleSellerAuthMode);
   $('signOutBtn').addEventListener('click', async () => { const { error } = await db.auth.signOut(); if (error) setMessage('authMessage', error.message, 'error'); });
   $('productForm').addEventListener('submit', saveProduct);
@@ -32,6 +33,25 @@ document.addEventListener('DOMContentLoaded', () => {
     $('sellerAuthToggleBtn').textContent = authMode === 'signup' ? 'Already registered? Sign in' : 'New seller? Create an account';
     $('sellerPassword').value = ''; setMessage('authMessage', '');
   }
+  async function signInSellerWithGoogle() {
+    const button = $('sellerGoogleBtn');
+    button.disabled = true;
+    setMessage('authMessage', 'Redirecting to Google…');
+    try {
+      const { error } = await db.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+          queryParams: { prompt: 'select_account' }
+        }
+      });
+      if (error) throw error;
+    } catch (error) {
+      setMessage('authMessage', error.message || 'Google sign-in could not start.', 'error');
+      button.disabled = false;
+    }
+  }
+
   async function submitSellerAuth(event) {
     event.preventDefault();
     const button = $('sellerAuthSubmitBtn'), email = $('sellerEmail').value.trim().toLowerCase(), password = $('sellerPassword').value;
