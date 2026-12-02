@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let mode = 'signup';
   if (!db) { say('Account service unavailable. Refresh and try again.', 'error'); return; }
   form.addEventListener('submit', submitAuth);
+  $('customerGoogleBtn').addEventListener('click', signInWithGoogle);
   $('customerAuthToggleBtn').addEventListener('click', () => {
     mode = mode === 'signup' ? 'signin' : 'signup';
     $('customerAuthHeading').textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
@@ -16,6 +17,25 @@ document.addEventListener('DOMContentLoaded', () => {
   $('customerSignOutBtn').addEventListener('click', async () => { const { error } = await db.auth.signOut(); if (error) say(error.message, 'error'); });
   db.auth.onAuthStateChange((_e, session) => render(session?.user || null));
   db.auth.getSession().then(({ data, error }) => { if (error) say(error.message, 'error'); render(data?.session?.user || null); });
+
+  async function signInWithGoogle() {
+    const button = $('customerGoogleBtn');
+    button.disabled = true;
+    say('Redirecting to Google…');
+    try {
+      const { error } = await db.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+          queryParams: { prompt: 'select_account' }
+        }
+      });
+      if (error) throw error;
+    } catch (error) {
+      say(error.message || 'Google sign-in could not start.', 'error');
+      button.disabled = false;
+    }
+  }
 
   async function submitAuth(event) {
     event.preventDefault();
