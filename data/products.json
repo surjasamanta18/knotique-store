@@ -7,7 +7,7 @@
     "category": "Bows",
     "subCategory": "bows",
     "type": "single",
-    "image": "assets/images/heirloom-bow.svg",
+    "image": "assets/images/heirloom-bow-v2.svg",
     "description": "A classic handmade crochet bow featuring delicate scalloped edging and a soft velvet center tie. Perfect for hair clips or bag accents.",
     "variants": {
       "color": ["Blush Pink", "Cream Ivory", "Sage Green"],
@@ -27,7 +27,7 @@
     "category": "Keychains",
     "subCategory": "keychains",
     "type": "single",
-    "image": "assets/images/daisy-keychain.svg",
+    "image": "assets/images/daisy-keychain-v2.svg",
     "description": "Charming hand-crocheted daisy keychain crafted with durable organic cotton yarn and a sturdy brass keyring. Ideal for keys or tote bags.",
     "variants": {
       "color": ["Sunflower Yellow", "Blush Pink", "Lavender"]
@@ -46,7 +46,7 @@
     "category": "Bouquets",
     "subCategory": "bouquets",
     "type": "single",
-    "image": "assets/images/wildflower-bouquet.svg",
+    "image": "assets/images/wildflower-bouquet-v2.svg",
     "description": "An everlasting bouquet of 6 hand-stitched stems including lavender sprigs, chamomile daisies, and soft pink roses wrapped in natural kraft paper.",
     "variants": {
       "style": ["Wildflower Mix", "Pastel Rose Mix", "Warm Terracotta Mix"]
@@ -65,7 +65,7 @@
     "category": "Garlands",
     "subCategory": "garlands",
     "type": "single",
-    "image": "assets/images/blossom-garland.svg",
+    "image": "assets/images/blossom-garland-v2.svg",
     "description": "A dreamy 6-foot garland featuring 12 individually crocheted blossoms and wooden spacer beads. Adds soft handmade warmth to any cozy nook.",
     "variants": {
       "length": ["6 Feet (12 flowers)", "9 Feet (18 flowers)"]
@@ -84,7 +84,7 @@
     "category": "Keychains",
     "subCategory": "keychains",
     "type": "single",
-    "image": "assets/images/monstera-charm.svg",
+    "image": "assets/images/monstera-charm-v2.svg",
     "description": "Botanical-inspired hand-knotted monstera leaf bag charm crafted from fine sage green cotton yarn with gold clip hardware.",
     "variants": {
       "color": ["Sage Green", "Forest Green", "Earthy Taupe"]
@@ -103,7 +103,7 @@
     "category": "Bows",
     "subCategory": "bows",
     "type": "single",
-    "image": "assets/images/cottagecore-bow.svg",
+    "image": "assets/images/cottagecore-bow-v2.svg",
     "description": "A cottagecore-inspired lace crochet hair bow with flowing satin ribbons. Fitted with an alligator clip for easy styling.",
     "variants": {
       "color": ["Cream Ivory", "Dusty Rose", "Oatmeal"]
@@ -122,7 +122,7 @@
     "category": "Bouquets",
     "subCategory": "bouquets",
     "type": "single",
-    "image": "assets/images/tulip-stem.svg",
+    "image": "assets/images/tulip-stem-v2.svg",
     "description": "Single handcrafted crochet tulip with flexible wire stem for custom arrangement. A timeless token of affection that never fades.",
     "variants": {
       "color": ["Peach Pink", "Cream White", "Soft Lavender", "Buttercup Yellow"]
@@ -141,7 +141,7 @@
     "category": "Garlands",
     "subCategory": "garlands",
     "type": "single",
-    "image": "assets/images/celestial-garland.svg",
+    "image": "assets/images/celestial-garland-v2.svg",
     "description": "Whimsical room garland stringing together crocheted crescent moons, plush stars, and tiny brass chime bells on twisted linen cord.",
     "variants": {
       "color": ["Midnight & Cream", "Soft Neutral Beige", "Dusty Pink & Ivory"]
