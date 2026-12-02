@@ -43,10 +43,14 @@
       </div>
 
       <section class="seller-panel" id="customerAuthPanel">
-<div class="seller-panel-heading"><span class="eyebrow-label">CUSTOMER ACCOUNT</span><h2>Sign in with your email</h2><p>Enter your email address and we'll send a one-time verification code.</p></div>
-<form id="customerEmailForm" class="seller-form"><label class="seller-field" for="customerEmail">Email address</label><input class="form-control" id="customerEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="254" required><button class="btn btn-solid" id="customerSendOtpBtn" type="submit">Send OTP</button></form>
-<form id="customerOtpForm" class="seller-form otp-form" hidden><label class="seller-field" for="customerOtp">6-digit verification code</label><input class="form-control" id="customerOtp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter OTP" required><button class="btn btn-solid" id="customerVerifyOtpBtn" type="submit">Verify and continue</button><button class="btn btn-outline" id="customerResendOtpBtn" type="button">Resend OTP</button><button class="btn btn-outline" id="customerChangeEmailBtn" type="button">Change email address</button></form>
-<p class="seller-message" id="customerAuthMessage" role="status" aria-live="polite"></p><p class="seller-muted">By continuing, you confirm that you can access this email address.</p></section>
+<div class="seller-panel-heading"><span class="eyebrow-label">CUSTOMER ACCOUNT</span><h2 id="customerAuthHeading">Create your account</h2><p id="customerAuthDescription">Create a Knotique account using your Gmail address and a password.</p></div>
+<form id="customerAuthForm" class="seller-form">
+  <label class="seller-field" for="customerEmail">Gmail address</label><input class="form-control" id="customerEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="254" required>
+  <label class="seller-field" for="customerPassword">Password</label><input class="form-control" id="customerPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required>
+  <button class="btn btn-solid" id="customerAuthSubmitBtn" type="submit">Create account</button>
+  <button class="btn btn-outline" id="customerAuthToggleBtn" type="button">Already have an account? Sign in</button>
+</form>
+<p class="seller-message" id="customerAuthMessage" role="status" aria-live="polite"></p></section>
 
 <section class="seller-panel" id="customerAccountPanel" hidden>
         <div class="seller-panel-heading">
