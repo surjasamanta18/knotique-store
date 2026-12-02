@@ -13,7 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let editingProduct = null;
   let sellerProducts = [];
 
-  $('googleSignInBtn').addEventListener('click', handleGoogleSignIn);
+  let pendingPhone='';
+  $('sellerPhoneForm').addEventListener('submit',sendSellerOtp);
+  $('sellerOtpForm').addEventListener('submit',verifySellerOtp);
+  $('sellerResendOtpBtn').addEventListener('click',sendSellerOtp);
+  $('sellerChangePhoneBtn').addEventListener('click',()=>{$('sellerOtpForm').hidden=true;$('sellerPhoneForm').hidden=false;setMessage('authMessage','');});
   $('signOutBtn').addEventListener('click', async () => {
     const { error } = await db.auth.signOut();
     if (error) setMessage('productMessage', error.message, 'error');
@@ -33,34 +37,24 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAccountState();
   });
 
-  async function handleGoogleSignIn() {
-    const button = $('googleSignInBtn');
-    button.disabled = true;
-    button.classList.add('is-loading');
-    setMessage('authMessage', 'Connecting to Google…');
-
-    try {
-      const { error } = await db.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: window.location.origin + window.location.pathname,
-          queryParams: { prompt: 'select_account' }
-        }
-      });
-      if (error) throw error;
-      // Supabase redirects the browser to Google when OAuth starts successfully.
-    } catch (error) {
-      setMessage('authMessage', friendlyError(error), 'error');
-      button.disabled = false;
-      button.classList.remove('is-loading');
-    }
+  async function sendSellerOtp(e){
+    e?.preventDefault();const b=$('sellerSendOtpBtn');b.disabled=true;
+    try{pendingPhone=normalizePhone($('sellerPhone').value);const {error}=await db.auth.signInWithOtp({phone:pendingPhone,options:{shouldCreateUser:true}});if(error)throw error;$('sellerPhoneForm').hidden=true;$('sellerOtpForm').hidden=false;$('sellerOtp').focus();setMessage('authMessage','OTP sent. Check your SMS messages.');}
+    catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
   }
-
+  async function verifySellerOtp(e){
+    e.preventDefault();const b=$('sellerVerifyOtpBtn'),token=$('sellerOtp').value.trim();if(!/^\\d{6}$/.test(token))return setMessage('authMessage','Enter the 6-digit code.','error');b.disabled=true;
+    try{const {data,error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});if(error)throw error;if(!data.user)throw new Error('No account returned. Please try again.');const {error:roleError}=await db.from('account_roles').insert({user_id:data.user.id,role:'seller'});if(roleError&&roleError.code!=='23505')throw roleError;currentUser=data.user;await renderAccountState();setMessage('authMessage','Seller Studio is ready.','success');}
+    catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
+  }
+  function normalizePhone(v){let p=v.trim().replace(/[\\s()-]/g,'');if(/^\\d{10}$/.test(p))p='+91'+p;if(!/^\\+[1-9]\\d{7,14}$/.test(p))throw new Error('Enter a valid number with country code, e.g. +91 98765 43210.');return p;}
   async function renderAccountState() {
     $('authPanel').hidden = Boolean(currentUser);
     $('dashboardPanel').hidden = !currentUser;
     if (!currentUser) return;
-    $('sellerEmailLabel').textContent = currentUser.email || 'Signed in';
+    $('sellerEmailLabel').textContent = currentUser.phone || 'Phone verified';
+    const { error: roleError } = await db.from('account_roles').insert({ user_id: currentUser.id, role: 'seller' });
+    if (roleError && roleError.code !== '23505') setMessage('authMessage', 'Seller profile setup failed.', 'error');
     await loadSellerProducts();
   }
 
@@ -230,9 +224,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function friendlyError(error) {
     const message = String(error?.message || 'Something went wrong.');
-    if (/invalid login credentials/i.test(message)) return 'Email or password is incorrect.';
-    if (/user already registered/i.test(message)) return 'An account with this email already exists. Sign in instead.';
-    if (/email not confirmed/i.test(message)) return 'Please confirm your email using the link we sent you.';
+    if (/rate limit|too many requests/i.test(message)) return 'Too many OTP requests. Please wait before trying again.';
+    if (/sms provider|twilio|messagebird|vonage|textlocal/i.test(message)) return 'SMS provider is not configured in Supabase yet.';
+    if (/invalid.*otp|token has expired|otp expired/i.test(message)) return 'Incorrect or expired code. Request a new OTP.';
+
     if (/row-level security|permission denied/i.test(message)) return 'This action was blocked by account permissions. Sign out and sign in again.';
     return message;
   }
