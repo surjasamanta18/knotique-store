@@ -96,3 +96,7 @@
   .seller-product-actions { grid-column: 2; flex-direction: row; }
   .seller-product-actions button { flex: 1; }
 }
+#authPanel, #customerAuthPanel { max-width: 620px; margin: 0 auto; }
+.otp-form { margin-top: 1rem; }
+.otp-form button { width: 100%; }
+.otp-form[hidden], .seller-form[hidden] { display: none !important; }
