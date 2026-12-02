@@ -43,9 +43,13 @@
       </div>
 
       <section class="seller-panel" id="authPanel">
-<div class="seller-panel-heading"><span class="eyebrow-label">SELLER ACCOUNT</span><h2>Sign in with your email</h2><p>Verify your email address to open your Seller Studio.</p></div>
-<form id="sellerEmailForm" class="seller-form"><label class="seller-field" for="sellerEmail">Email address</label><input class="form-control" id="sellerEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="254" required><button class="btn btn-solid" id="sellerSendOtpBtn" type="submit">Send OTP</button></form>
-<form id="sellerOtpForm" class="seller-form otp-form" hidden><label class="seller-field" for="sellerOtp">6-digit verification code</label><input class="form-control" id="sellerOtp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter OTP" required><button class="btn btn-solid" id="sellerVerifyOtpBtn" type="submit">Verify and open studio</button><button class="btn btn-outline" id="sellerResendOtpBtn" type="button">Resend OTP</button><button class="btn btn-outline" id="sellerChangeEmailBtn" type="button">Change email address</button></form>
+<div class="seller-panel-heading"><span class="eyebrow-label">SELLER ACCOUNT</span><h2 id="sellerAuthHeading">Create your seller account</h2><p id="sellerAuthDescription">Create your Seller Studio account with your Gmail address and a password.</p></div>
+<form id="sellerAuthForm" class="seller-form">
+  <label class="seller-field" for="sellerEmail">Gmail address</label><input class="form-control" id="sellerEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="254" required>
+  <label class="seller-field" for="sellerPassword">Password</label><input class="form-control" id="sellerPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required>
+  <button class="btn btn-solid" id="sellerAuthSubmitBtn" type="submit">Create seller account</button>
+  <button class="btn btn-outline" id="sellerAuthToggleBtn" type="button">Already registered? Sign in</button>
+</form>
 <p class="seller-message" id="authMessage" role="status" aria-live="polite"></p></section>
 
 <section class="seller-dashboard" id="dashboardPanel" hidden>
