@@ -13,41 +13,45 @@ document.addEventListener('DOMContentLoaded', () => {
   let editingProduct = null;
   let sellerProducts = [];
 
-  let pendingEmail='';
-  $('sellerEmailForm').addEventListener('submit',sendSellerOtp);
-  $('sellerOtpForm').addEventListener('submit',verifySellerOtp);
-  $('sellerResendOtpBtn').addEventListener('click',sendSellerOtp);
-  $('sellerChangeEmailBtn').addEventListener('click',()=>{$('sellerOtpForm').hidden=true;$('sellerEmailForm').hidden=false;setMessage('authMessage','');});
-  $('signOutBtn').addEventListener('click', async () => {
-    const { error } = await db.auth.signOut();
-    if (error) setMessage('productMessage', error.message, 'error');
-  });
+  let authMode = 'signup';
+  $('sellerAuthForm').addEventListener('submit', submitSellerAuth);
+  $('sellerAuthToggleBtn').addEventListener('click', toggleSellerAuthMode);
+  $('signOutBtn').addEventListener('click', async () => { const { error } = await db.auth.signOut(); if (error) setMessage('authMessage', error.message, 'error'); });
   $('productForm').addEventListener('submit', saveProduct);
   $('cancelEditBtn').addEventListener('click', resetProductForm);
   $('sellerProductsList').addEventListener('click', handleProductAction);
+  db.auth.onAuthStateChange((_event, session) => { currentUser = session?.user || null; window.setTimeout(() => renderAccountState(), 0); });
+  db.auth.getSession().then(({ data, error }) => { if (error) setMessage('authMessage', error.message, 'error'); currentUser = data?.session?.user || null; renderAccountState(); });
 
-  db.auth.onAuthStateChange((_event, session) => {
-    currentUser = session?.user || null;
-    window.setTimeout(() => renderAccountState(), 0);
-  });
-
-  db.auth.getSession().then(({ data, error }) => {
-    if (error) setMessage('authMessage', error.message, 'error');
-    currentUser = data?.session?.user || null;
-    renderAccountState();
-  });
-
-  async function sendSellerOtp(e){
-    e?.preventDefault();const b=$('sellerSendOtpBtn');b.disabled=true;
-    try{pendingEmail=normalizeEmail($('sellerEmail').value);const {error}=await db.auth.signInWithOtp({email:pendingEmail,options:{shouldCreateUser:true}});if(error)throw error;$('sellerEmailForm').hidden=true;$('sellerOtpForm').hidden=false;$('sellerOtp').focus();setMessage('authMessage','Code sent. Check your email inbox and spam folder.');}
-    catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
+  function toggleSellerAuthMode() {
+    authMode = authMode === 'signup' ? 'signin' : 'signup';
+    $('sellerAuthHeading').textContent = authMode === 'signup' ? 'Create your seller account' : 'Welcome back';
+    $('sellerAuthDescription').textContent = authMode === 'signup' ? 'Create your Seller Studio account with your Gmail address and a password.' : 'Sign in with the Gmail address and password you registered with.';
+    $('sellerPassword').autocomplete = authMode === 'signup' ? 'new-password' : 'current-password';
+    $('sellerAuthSubmitBtn').textContent = authMode === 'signup' ? 'Create seller account' : 'Sign in';
+    $('sellerAuthToggleBtn').textContent = authMode === 'signup' ? 'Already registered? Sign in' : 'New seller? Create an account';
+    $('sellerPassword').value = ''; setMessage('authMessage', '');
   }
-  async function verifySellerOtp(e){
-    e.preventDefault();const b=$('sellerVerifyOtpBtn'),token=$('sellerOtp').value.trim();if(!/^\d{6}$/.test(token))return setMessage('authMessage','Enter the 6-digit code.','error');b.disabled=true;
-    try{const {data,error}=await db.auth.verifyOtp({email:pendingEmail,token,type:'email'});if(error)throw error;if(!data.user)throw new Error('No account returned. Please try again.');const {error:roleError}=await db.from('account_roles').insert({user_id:data.user.id,role:'seller'});if(roleError&&roleError.code!=='23505')throw roleError;currentUser=data.user;await renderAccountState();setMessage('authMessage','Seller Studio is ready.','success');}
-    catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
+  async function submitSellerAuth(event) {
+    event.preventDefault();
+    const button = $('sellerAuthSubmitBtn'), email = $('sellerEmail').value.trim().toLowerCase(), password = $('sellerPassword').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setMessage('authMessage', 'Enter a valid Gmail address.', 'error');
+    if (password.length < 8) return setMessage('authMessage', 'Use a password with at least 8 characters.', 'error');
+    button.disabled = true;
+    try {
+      const result = authMode === 'signup' ? await db.auth.signUp({ email, password }) : await db.auth.signInWithPassword({ email, password });
+      if (result.error) throw result.error;
+      if (authMode === 'signup' && !result.data.session) { setMessage('authMessage', 'Account created, but email confirmation is still enabled in Supabase. Disable Confirm email to allow immediate sign-in.', 'success'); return; }
+      if (!result.data.user) throw new Error('No account was returned. Please try again.');
+      const { error: roleError } = await db.from('account_roles').insert({ user_id: result.data.user.id, role: 'seller' });
+      if (roleError && roleError.code !== '23505') throw roleError;
+      currentUser = result.data.user; await renderAccountState();
+      setMessage('authMessage', authMode === 'signup' ? 'Seller account created.' : 'Welcome back to Seller Studio.', 'success');
+    } catch (error) { setMessage('authMessage', friendlyError(error), 'error'); }
+    finally { button.disabled = false; }
   }
-  function normalizeEmail(v){const e=v.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))throw new Error('Enter a valid email address.');return e;}
+  function normalizeEmail(value) { return value.trim().toLowerCase(); }
+
   async function renderAccountState() {
     $('authPanel').hidden = Boolean(currentUser);
     $('dashboardPanel').hidden = !currentUser;
@@ -224,7 +228,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function friendlyError(error) {
     const message = String(error?.message || 'Something went wrong.');
-    if (/rate limit|too many requests/i.test(message)) return 'Too many OTP requests. Please wait before trying again.';
+    if (/invalid login credentials/i.test(message)) return 'Email or password is incorrect.';
+    if (/already registered|user already exists/i.test(message)) return 'This email already has an account. Choose Sign in instead.';
     if (/sms provider|twilio|messagebird|vonage|textlocal/i.test(message)) return 'SMS provider is not configured in Supabase yet.';
     if (/invalid.*otp|token has expired|otp expired/i.test(message)) return 'Incorrect or expired code. Request a new OTP.';
 
