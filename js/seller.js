@@ -43,11 +43,11 @@ document.addEventListener('DOMContentLoaded', () => {
     catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
   }
   async function verifySellerOtp(e){
-    e.preventDefault();const b=$('sellerVerifyOtpBtn'),token=$('sellerOtp').value.trim();if(!/^\\d{6}$/.test(token))return setMessage('authMessage','Enter the 6-digit code.','error');b.disabled=true;
+    e.preventDefault();const b=$('sellerVerifyOtpBtn'),token=$('sellerOtp').value.trim();if(!/^\d{6}$/.test(token))return setMessage('authMessage','Enter the 6-digit code.','error');b.disabled=true;
     try{const {data,error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});if(error)throw error;if(!data.user)throw new Error('No account returned. Please try again.');const {error:roleError}=await db.from('account_roles').insert({user_id:data.user.id,role:'seller'});if(roleError&&roleError.code!=='23505')throw roleError;currentUser=data.user;await renderAccountState();setMessage('authMessage','Seller Studio is ready.','success');}
     catch(x){setMessage('authMessage',friendlyError(x),'error');}finally{b.disabled=false;}
   }
-  function normalizePhone(v){let p=v.trim().replace(/[\\s()-]/g,'');if(/^\\d{10}$/.test(p))p='+91'+p;if(!/^\\+[1-9]\\d{7,14}$/.test(p))throw new Error('Enter a valid number with country code, e.g. +91 98765 43210.');return p;}
+  function normalizePhone(v){let p=v.trim().replace(/[\s()-]/g,'');if(/^\d{10}$/.test(p))p='+91'+p;if(!/^\\+[1-9]\d{7,14}$/.test(p))throw new Error('Enter a valid number with country code, e.g. +91 98765 43210.');return p;}
   async function renderAccountState() {
     $('authPanel').hidden = Boolean(currentUser);
     $('dashboardPanel').hidden = !currentUser;
