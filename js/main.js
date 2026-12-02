@@ -1,8 +1,7 @@
 /**
  * Knotique — Main JavaScript (Vanilla JS)
- * Handles mobile navigation drawer toggle, header scroll effects, placeholder search/account modals, copyright year update.
+ * Handles mobile navigation, header effects and account navigation.
  */
-
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initHeaderScroll();
@@ -10,13 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
   updateYear();
 });
 
-/**
- * Mobile Navigation Menu Toggle
- */
 function initMobileNav() {
   const menuBtn = document.getElementById('mobileMenuBtn');
   const navLinks = document.getElementById('navLinks');
-
   if (!menuBtn || !navLinks) return;
 
   menuBtn.addEventListener('click', () => {
@@ -34,13 +29,9 @@ function initMobileNav() {
   });
 }
 
-/**
- * Header Background opacity on scroll
- */
 function initHeaderScroll() {
   const navbar = document.querySelector('.navbar');
   if (!navbar) return;
-
   window.addEventListener('scroll', () => {
     if (window.scrollY > 30) {
       navbar.style.backgroundColor = 'rgba(250, 247, 242, 0.98)';
@@ -52,9 +43,6 @@ function initHeaderScroll() {
   });
 }
 
-/**
- * Search & Account placeholder triggers
- */
 function initPlaceholderNavActions() {
   const searchBtn = document.getElementById('searchBtn');
   const accountBtn = document.getElementById('accountBtn');
@@ -67,14 +55,12 @@ function initPlaceholderNavActions() {
 
   if (accountBtn) {
     accountBtn.addEventListener('click', () => {
-      alert('[Account Placeholder]\nCustomer account portal is ready for authentication integration (e.g. Firebase Auth or Shopify Login).');
+      window.location.href = 'pages/account.html';
     });
   }
 }
 
 function updateYear() {
   const yearEl = document.getElementById('currentYear');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 }

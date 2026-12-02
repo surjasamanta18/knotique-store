@@ -110,7 +110,7 @@ function renderCartDrawer() {
   }
 
   if (subtotalEl) {
-    subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    subtotalEl.textContent = `₹${new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(subtotal)}`;
   }
 
   if (!container) return;
@@ -142,7 +142,7 @@ function renderCartDrawer() {
         <div class="cart-item-info">
           <h4>${escapeHTML(item.name)}</h4>
           <div class="cart-item-sizes">Option: <strong>${escapeHTML(item.variantLabel)}</strong></div>
-          <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+          <div class="cart-item-price">₹${new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(item.price)}</div>
         </div>
         <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
           <div class="cart-item-quantity">

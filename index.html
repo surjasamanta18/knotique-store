@@ -39,6 +39,7 @@
           <li><a href="pages/shop.html" class="nav-link">Shop</a></li>
           <li><a href="pages/shop.html#categories" class="nav-link">Collections</a></li>
           <li><a href="pages/bespoke.html" class="nav-link">Custom</a></li>
+          <li><a href="pages/seller.html" class="nav-link">Sell with us</a></li>
           <li><a href="#handmade-story" class="nav-link">Our Story</a></li>
         </ul>
       </nav>
@@ -222,7 +223,7 @@
           <div class="asymmetrical-small-tile">
             <span class="eyebrow-label">HAND-KNOTTED CLASSIC</span>
             <h3 style="font-size: 1.8rem; margin: 0.5rem 0 0.25rem;">The Heirloom Velvet Bow</h3>
-            <p style="color: var(--accent-pink); font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">$28.00</p>
+            <p style="color: var(--accent-pink); font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">₹28.00</p>
             <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
               Each Heirloom Bow is crocheted slowly with double-combed organic cotton yarn, framed by subtle scalloped lace edges and tied with a soft velvet ribbon core.
             </p>
@@ -419,6 +420,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="pages/shop.html">Shop Catalog</a></li>
             <li><a href="pages/bespoke.html">Custom Orders</a></li>
+            <li><a href="pages/seller.html">Seller Studio</a></li>
             <li><a href="#handmade-story">Our Story</a></li>
           </ul>
         </div>
@@ -463,7 +465,7 @@
       <div class="drawer-footer">
         <div class="drawer-subtotal">
           <span>Subtotal</span>
-          <span class="amount" id="cartSubtotalAmount">$0.00</span>
+          <span class="amount" id="cartSubtotalAmount">₹0.00</span>
         </div>
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">Taxes and shipping calculated at checkout.</p>
         <button class="btn btn-solid" id="checkoutCtaBtn" style="width: 100%;" data-checkout-provider="stripe-payment-link">
@@ -474,6 +476,8 @@
   </div>
 
   <!-- JavaScript Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
   <script src="js/main.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/products.js"></script>

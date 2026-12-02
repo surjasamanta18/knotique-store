@@ -33,6 +33,10 @@ async function fetchCatalog() {
       ...product,
       image: new URL(product.image, productRootUrl).href
     }));
+
+    // Seller listings are added to the existing static catalog; the original products remain unchanged.
+    const sellerProducts = await fetchPublishedSellerProducts();
+    catalogProducts = catalogProducts.concat(sellerProducts);
   } catch (error) {
     console.error('Unable to load the Knotique product catalog:', error);
     document.querySelectorAll('.products-grid').forEach(grid => {
@@ -48,6 +52,53 @@ async function fetchCatalog() {
   initCatalogRender();
   initCategoryTabs();
   applyURLQueryFilters();
+}
+
+/**
+ * Load public seller listings from Supabase. A temporary backend failure must
+ * never prevent the original products.json catalog from rendering.
+ */
+async function fetchPublishedSellerProducts() {
+  const db = window.knotiqueSupabase;
+  if (!db) return [];
+
+  try {
+    const { data, error } = await db
+      .from('seller_products')
+      .select('id,name,price,description,category,image_path')
+      .eq('is_published', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const labels = {
+      bows: 'Bows',
+      keychains: 'Keychains',
+      bouquets: 'Bouquets',
+      garlands: 'Garlands',
+      other: 'Other handmade'
+    };
+
+    return (data || []).map(item => ({
+      id: `seller-${item.id}`,
+      name: item.name,
+      descriptor: item.description || 'Handmade by a Knotique seller',
+      description: item.description || '',
+      price: Number(item.price),
+      category: labels[item.category] || 'Other handmade',
+      subCategory: item.category,
+      image: db.storage.from('product-images').getPublicUrl(item.image_path).data.publicUrl,
+      variants: null,
+      inStock: true,
+      featured: false,
+      isBestseller: false,
+      dateAdded: item.created_at || new Date().toISOString(),
+      mood: []
+    }));
+  } catch (error) {
+    console.warn('Seller listings could not be loaded; showing the original catalog:', error);
+    return [];
+  }
 }
 
 /**
@@ -157,7 +208,7 @@ function renderProducts(items, container) {
       <div class="card-content">
         <h3 class="card-title">${escapeHTML(product.name)}</h3>
         <p class="card-descriptor">${escapeHTML(product.descriptor || 'Handmade to order')}</p>
-        <div class="card-price">$${product.price.toFixed(2)}</div>
+        <div class="card-price">₹${new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price)}</div>
 
         ${swatchHTML ? `<div class="variant-selection-box">${swatchHTML}</div>` : ''}
 
