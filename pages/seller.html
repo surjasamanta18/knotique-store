@@ -43,24 +43,12 @@
       </div>
 
       <section class="seller-panel" id="authPanel">
-        <div class="seller-panel-heading">
-          <span class="eyebrow-label">YOUR STUDIO ACCOUNT</span>
-          <h2 id="authHeading">Continue with Google</h2>
-          <p id="authDescription">Create a seller account or sign in securely with your Google account.</p>
-        </div>
-        <button type="button" class="seller-google-btn" id="googleSignInBtn">
-          <svg aria-hidden="true" viewBox="0 0 48 48" width="20" height="20">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.47-4.73 7.16l7.64 5.92c4.46-4.12 7.13-10.19 7.13-17.55z"/>
-            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.9l-7.64-5.92c-2.12 1.43-4.84 2.28-8.27 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
-        <p class="seller-message" id="authMessage" role="status" aria-live="polite"></p>
-      </section>
+<div class="seller-panel-heading"><span class="eyebrow-label">SELLER ACCOUNT</span><h2>Sign in with your phone</h2><p>Verify your mobile number to open your Seller Studio.</p></div>
+<form id="sellerPhoneForm" class="seller-form"><label class="seller-field" for="sellerPhone">Mobile number</label><input class="form-control" id="sellerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="16" required><button class="btn btn-solid" id="sellerSendOtpBtn" type="submit">Send OTP</button></form>
+<form id="sellerOtpForm" class="seller-form otp-form" hidden><label class="seller-field" for="sellerOtp">6-digit verification code</label><input class="form-control" id="sellerOtp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter OTP" required><button class="btn btn-solid" id="sellerVerifyOtpBtn" type="submit">Verify and open studio</button><button class="btn btn-outline" id="sellerResendOtpBtn" type="button">Resend OTP</button><button class="btn btn-outline" id="sellerChangePhoneBtn" type="button">Change phone number</button></form>
+<p class="seller-message" id="authMessage" role="status" aria-live="polite"></p></section>
 
-      <section class="seller-dashboard" id="dashboardPanel" hidden>
+<section class="seller-dashboard" id="dashboardPanel" hidden>
         <div class="seller-dashboard-top">
           <div>
             <span class="eyebrow-label">SELLER DASHBOARD</span>
