@@ -25,7 +25,7 @@
 
   db.auth.onAuthStateChange((_event, session) => {
     if (session?.user) { state.user = session.user; void boot(); }
-    else { state.user = null; $('appShell').hidden = true; $('authShell').hidden = false; }
+    else { state.user = null; $('appShell').hidden = true; $('authShell').hidden = false; $('loginForm').hidden = false; $('googleButton').hidden = false; $('unauthorizedSignOut').hidden = true; authMessage(''); }
   });
   db.auth.getSession().then(({data,error}) => {
     if (error) return authMessage(error.message,true);
