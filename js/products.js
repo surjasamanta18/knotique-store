@@ -65,7 +65,7 @@ async function fetchPublishedSellerProducts() {
   try {
     const { data, error } = await db
       .from('seller_products')
-      .select('id,name,price,description,category,image_path')
+      .select('id,name,price,description,category,image_path,created_at')
       .eq('is_published', true)
       .order('created_at', { ascending: false });
 
@@ -80,7 +80,7 @@ async function fetchPublishedSellerProducts() {
     };
 
     return (data || []).map(item => ({
-      id: `seller-${item.id}`,
+      id: item.id,
       name: item.name,
       descriptor: item.description || 'Handmade by a Knotique seller',
       description: item.description || '',
