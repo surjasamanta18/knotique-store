@@ -65,7 +65,7 @@ async function fetchPublishedSellerProducts() {
   try {
     const { data, error } = await db
       .from('seller_products')
-      .select('id,name,price,description,category,image_path')
+      .select('id,name,price,description,category,image_path,track_inventory,stock_quantity')
       .eq('is_published', true)
       .order('created_at', { ascending: false });
 
@@ -80,7 +80,7 @@ async function fetchPublishedSellerProducts() {
     };
 
     return (data || []).map(item => ({
-      id: `seller-${item.id}`,
+      id: item.id,
       name: item.name,
       descriptor: item.description || 'Handmade by a Knotique seller',
       description: item.description || '',
@@ -89,7 +89,9 @@ async function fetchPublishedSellerProducts() {
       subCategory: item.category,
       image: db.storage.from('product-images').getPublicUrl(item.image_path).data.publicUrl,
       variants: null,
-      inStock: true,
+      inStock: !item.track_inventory || Number(item.stock_quantity) > 0,
+      trackInventory: !!item.track_inventory,
+      stockQuantity: Number(item.stock_quantity) || 0,
       featured: false,
       isBestseller: false,
       dateAdded: item.created_at || new Date().toISOString(),
@@ -195,11 +197,12 @@ function renderProducts(items, container) {
     card.innerHTML = `
       <div class="card-image-box">
         <span class="card-category-tag">${escapeHTML(product.category)}</span>
+        ${product.inStock === false ? '<span class="card-category-tag">Sold out</span>' : ''}
         <img src="${product.image}" alt="${escapeHTML(product.name)} - Knotique Handmade Crochet" loading="lazy">
         
         <!-- Desktop Hover Quick Add Affordance -->
         <div class="card-quick-add-overlay">
-          <button class="quick-add-btn" data-id="${product.id}">
+          <button class="quick-add-btn" data-id="${product.id}" ${product.inStock === false ? "disabled" : ""}>
             Quick Add +
           </button>
         </div>
@@ -214,8 +217,7 @@ function renderProducts(items, container) {
 
         <!-- Mobile Persistent Action Button (no hover required) -->
         <div class="mobile-card-action">
-          <button class="btn btn-solid btn-sm btn-add-cart" style="width: 100%;" data-id="${product.id}">
-            Add to Bag +
+          <button class="btn btn-solid btn-sm btn-add-cart" style="width: 100%;" data-id="${product.id}" ${product.inStock === false ? "disabled" : ""}>${product.inStock === false ? "Sold out" : "Add to Bag +"}
           </button>
         </div>
       </div>
