@@ -33,7 +33,7 @@ New seller access is subject to application review and seller-role approval. A s
 - Existing catalogue prices were copied without changing their numeric values: ₹28, ₹18, ₹65, ₹48, ₹22, ₹24, ₹26 and ₹52.
 - Existing static catalogue products have no seller ownership record yet. Their order items therefore have a null `seller_id` and remain Knotique-managed until the business assigns them to a seller. New seller-uploaded products retain their actual seller ID.
 - Online payment processing is not integrated. Checkout records an order request and a payment arrangement preference; it does not charge a customer. Cash-on-delivery is a request for the seller to confirm, not a guaranteed delivery/payment service.
-- Shipping fees, stock reservation, cancellations/refunds and seller fulfillment automation are not implemented in this customer-side milestone.
+- For seller listings with stock tracking enabled, the order RPC checks availability and decrements stock when the order is created. There is no timed stock hold or automatic stock restoration workflow for later cancellations. Shipping fees, cancellations/refunds and seller fulfillment automation are not implemented in this customer-side milestone.
 
 ## Supabase migrations
 
