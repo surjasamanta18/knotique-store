@@ -103,6 +103,8 @@
               <input type="tel" id="clientPhone" class="form-control" placeholder="+1 (555) 019-2831">
             </div>
 
+            <div class="form-group"><label for="sellerId" class="form-label">Choose a maker *</label><select id="sellerId" class="form-control" required><option value="">Loading makers…</option></select><span class="error-hint">Please choose the maker who should receive your request.</span></div>
+
             <!-- Item Category -->
             <div class="form-group">
               <label for="itemCategory" class="form-label">Item Category *</label>
@@ -161,16 +163,6 @@
               </select>
             </div>
 
-            <!-- Reference Photo File Dropzone -->
-            <div class="form-group full-width">
-              <label for="referencePhoto" class="form-label">Reference Image / Color Inspiration (Optional)</label>
-              <div class="file-dropzone">
-                <input type="file" id="referencePhoto" accept="image/*">
-                <p style="font-size: 0.88rem; color: var(--text-main); font-weight: 600;">Click or Drag Photo Here</p>
-                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">PNG, JPG up to 10MB</p>
-              </div>
-            </div>
-
             <!-- Special Notes -->
             <div class="form-group full-width">
               <label for="specialNotes" class="form-label">Custom Fitting & Special Instructions</label>
@@ -184,7 +176,7 @@
               Create Something Custom →
             </button>
             <p style="font-size: 0.78rem; color: var(--text-light); margin-top: 0.85rem;">
-              * Submitting opens a pre-formatted email draft launching your email client directly to the Knotique studio team.
+              * Your request is saved to the maker you selected. You must be signed in to send a request.
             </p>
           </div>
         </form>
@@ -194,7 +186,7 @@
           <span class="eyebrow-label">INQUIRY RECEIVED</span>
           <h3 style="margin: 0.5rem 0 1rem;">Custom Order Inquiry Sent</h3>
           <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto 1.5rem; font-size: 0.95rem;">
-            Your email application has launched with your custom order details. Our studio artisan will review your palette and follow up within 24 hours.
+            Your request has been saved and routed to the selected maker. You can check its status from your account.
           </p>
           <a href="../index.html" class="btn btn-outline btn-sm">Return to Studio Homepage</a>
         </div>
@@ -268,8 +260,10 @@
   </div>
 
   <!-- JavaScript Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/cart.js"></script>
-  <script src="../js/form.js"></script>
+  <script src="../js/custom-orders.js"></script>
 </body>
 </html>
