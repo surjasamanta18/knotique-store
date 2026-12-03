@@ -16,7 +16,7 @@ This folder is designed to be deployed as its own Vercel project with the projec
 ## Authentication setup
 The portal uses the same Supabase project and public publishable key as the customer website. It never contains a service-role or secret key.
 
-After the first Vercel deployment, add the exact Seller Hub URL (and its preview URL pattern if needed) to Supabase Authentication → URL Configuration → Redirect URLs. The OAuth redirect is the current Seller Hub page URL.
+Google sign-in returns through the existing customer account page, which routes an approved seller back to Seller Hub. This reuses the existing allowed OAuth redirect and does not require adding a second callback URL.
 
 Existing users must already have a `seller` row in `public.account_roles`. Customer accounts are not automatically promoted to sellers.
 
