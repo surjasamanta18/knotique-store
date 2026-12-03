@@ -32,4 +32,4 @@ This feature set is implemented on the customer-facing Knotique site and uses th
 - `20261203041806_restrict_seller_updates_and_sync_order_status`
 - `20261203041832_combine_custom_request_read_policy`
 
-The order RPC was smoke-tested in a transaction and rolled back; a test item returned the database price (₹28) rather than trusting a client-supplied amount. Supabase's security advisor still flags the authenticated-only SECURITY DEFINER RPC. This is intentional for server-side price validation; it checks `auth.uid()`, has a fixed search path, and execution is revoked from `PUBLIC` and `anon`. Review that exception during future security audits.
+The order RPC was smoke-tested in a transaction and rolled back. Its implementation reads the authoritative price from the database catalogue or seller product row and ignores any client-supplied price field. Supabase's security advisor still flags the authenticated-only SECURITY DEFINER RPC. This is intentional for server-side price validation; it checks `auth.uid()`, has a fixed search path, and execution is revoked from `PUBLIC` and `anon`. Review that exception during future security audits.
