@@ -191,10 +191,7 @@ function initCartDrawerUI() {
       e.preventDefault();
       if (cartState.length === 0) return;
 
-      const provider = checkoutBtn.getAttribute('data-checkout-provider');
-      const skus = checkoutBtn.getAttribute('data-checkout-skus');
-      
-      alert(`[Knotique Checkout Hook]\nProvider: ${provider}\nSelected Line Item SKUs: ${skus}\n\nSee README.md for drop-in Stripe / Snipcart integration instructions!`);
+      window.location.href = window.location.pathname.includes('/pages/') ? 'checkout.html' : 'pages/checkout.html';
     });
   }
 }
