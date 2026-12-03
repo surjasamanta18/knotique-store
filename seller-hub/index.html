@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172b27">
+  <title>Seller Hub — Knotique</title>
+  <meta name="description" content="The Knotique Seller Hub. Manage handmade products, orders and custom requests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="auth-shell" id="authShell">
+    <a class="brand" href="https://surjasamanta18.github.io/knotique-store/"><span class="brand-mark">K</span><span><strong>Knotique</strong><small>SELLER HUB</small></span></a>
+    <main class="auth-card">
+      <p class="eyebrow">MADE BY HAND. GROWN TOGETHER.</p>
+      <h1>Your craft,<br><em>your business.</em></h1>
+      <p class="muted">Sign in with the same Knotique account you already use. Seller access is available to approved seller accounts.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <button class="button primary wide" id="loginButton" type="submit">Sign in</button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button class="button google wide" id="googleButton" type="button"><span class="google-g">G</span> Continue with Google</button>
+      <button class="button outline wide" id="unauthorizedSignOut" type="button" hidden>Sign out of this account</button>
+      <p class="notice" id="authMessage" role="status" aria-live="polite"></p>
+      <p class="auth-foot">New to selling on Knotique? Contact the Knotique team to request seller access. You do not need to create another account.</p>
+    </main>
+    <a class="back-link" href="https://surjasamanta18.github.io/knotique-store/">← Back to Knotique Store</a>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#"><span class="brand-mark">K</span><span><strong>Knotique</strong><small>SELLER HUB</small></span></a>
+      <div class="seller-chip"><span class="avatar" id="avatarInitial">K</span><span><strong id="sideSellerName">Your studio</strong><small>Seller account</small></span></div>
+      <nav class="side-nav" aria-label="Seller navigation">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="products"><span>◇</span> My products</button>
+        <button class="nav-item" data-view="orders"><span>▤</span> Orders <b id="orderNavCount">0</b></button>
+        <button class="nav-item" data-view="requests"><span>✳</span> Custom requests <b id="requestNavCount">0</b></button>
+        <button class="nav-item" data-view="studio"><span>○</span> Studio profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="https://surjasamanta18.github.io/knotique-store/" target="_blank" rel="noreferrer">View customer store ↗</a>
+        <button id="signOutButton" class="signout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">KNOTIQUE SELLER COMMUNITY</p><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="muted small">Connected to Knotique</span><span class="top-avatar" id="topAvatar">K</span></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-panel"><div><p class="eyebrow light">YOUR LITTLE BUSINESS, ALL IN ONE PLACE</p><h2>Welcome back, <span id="welcomeName">maker</span>.</h2><p>Keep your products fresh and your customers in the loop.</p></div><div class="welcome-art" aria-hidden="true">✳</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Live products</span><strong id="statProducts">0</strong><small>In your Knotique shop</small></article>
+          <article class="stat-card"><span class="stat-label">Open orders</span><strong id="statOrders">0</strong><small>Need your attention</small></article>
+          <article class="stat-card"><span class="stat-label">New requests</span><strong id="statRequests">0</strong><small>Custom ideas from customers</small></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">TO DO</p><h3>Keep things moving</h3></div></div><div class="todo-list"><button data-jump="products"><span class="todo-icon">◇</span><span><strong>Add or update a product</strong><small>Keep your shop looking its best.</small></span><span class="chevron">→</span></button><button data-jump="orders"><span class="todo-icon">▤</span><span><strong>Review your orders</strong><small>Update customers as you make progress.</small></span><span class="chevron">→</span></button><button data-jump="requests"><span class="todo-icon">✳</span><span><strong>Reply to custom requests</strong><small>Turn a customer's idea into something special.</small></span><span class="chevron">→</span></button></div></article>
+          <article class="panel profile-summary"><p class="eyebrow">YOUR STUDIO</p><h3 id="overviewStudioName">Your studio</h3><p id="overviewBio" class="muted">Add a short introduction so customers can get to know the maker behind the work.</p><button class="button outline" data-jump="studio">Edit studio profile</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-products">
+        <div class="section-toolbar"><div><p class="muted">Manage the handmade pieces shown in the Knotique customer store.</p></div><button class="button primary" id="addProductButton">＋ Add product</button></div>
+        <div class="panel" id="productFormPanel" hidden><div class="panel-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h3 id="productFormTitle">Add a product</h3></div><button class="icon-button" id="closeProductForm" aria-label="Close">×</button></div>
+          <form id="productForm" class="form-grid">
+            <input type="hidden" id="productId">
+            <div class="field"><label for="productName">Product name</label><input id="productName" maxlength="100" required placeholder="e.g. Daisy crochet keychain"></div>
+            <div class="field"><label for="productPrice">Price (₹)</label><input id="productPrice" type="number" min="0.01" step="0.01" required placeholder="299"></div>
+            <div class="field"><label for="productCategory">Category</label><select id="productCategory"><option value="keychains">Keychains</option><option value="flowers">Flowers & bouquets</option><option value="accessories">Accessories</option><option value="home decor">Home decor</option><option value="gifts">Gifts</option><option value="other">Other</option></select></div>
+            <div class="field"><label for="productImage">Product photo</label><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small>JPG, PNG, WebP or AVIF · up to 5 MB</small></div>
+            <div class="field full"><label for="productDescription">Description</label><textarea id="productDescription" maxlength="2000" rows="3" placeholder="Tell customers what makes this piece special."></textarea></div>
+            <label class="check-field full"><input id="productPublished" type="checkbox" checked><span>Publish this product in the customer store</span></label>
+            <div class="form-actions full"><button class="button outline" id="cancelProduct" type="button">Cancel</button><button class="button primary" id="saveProduct" type="submit">Save product</button></div>
+          </form><p class="notice" id="productMessage" role="status"></p>
+        </div>
+        <div class="product-grid" id="productGrid"><div class="empty-state">Loading your products…</div></div>
+      </section>
+
+      <section class="view" id="view-orders">
+        <div class="section-toolbar"><p class="muted">Orders containing products from your studio.</p><button class="button outline" id="refreshOrders">↻ Refresh</button></div>
+        <div class="stack-list" id="ordersList"><div class="empty-state">Loading orders…</div></div>
+      </section>
+
+      <section class="view" id="view-requests">
+        <div class="section-toolbar"><p class="muted">Custom ideas sent directly to your studio.</p><button class="button outline" id="refreshRequests">↻ Refresh</button></div>
+        <div class="stack-list" id="requestsList"><div class="empty-state">Loading requests…</div></div>
+      </section>
+
+      <section class="view" id="view-studio">
+        <div class="panel profile-panel"><p class="eyebrow">MEET THE MAKER</p><h3>Your studio profile</h3><p class="muted">This name and introduction help customers recognise your work on Knotique.</p>
+          <form id="studioForm" class="form-grid">
+            <div class="field full"><label for="studioName">Studio / maker name</label><input id="studioName" maxlength="80" minlength="2" required placeholder="Your handmade studio"></div>
+            <div class="field full"><label for="studioBio">Short introduction</label><textarea id="studioBio" maxlength="500" rows="4" placeholder="A little about your craft, style and story…"></textarea></div>
+            <div class="form-actions full"><button class="button primary" id="saveStudio" type="submit">Save profile</button></div>
+          </form><p class="notice" id="studioMessage" role="status"></p>
+        </div>
+      </section>
+      <footer class="main-footer"><span>Made with care for the makers of Knotique.</span><a href="https://surjasamanta18.github.io/knotique-store/">Customer store ↗</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
