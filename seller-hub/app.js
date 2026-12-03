@@ -200,7 +200,7 @@
 
   async function loadRequests() {
     const box=$('requestsList'); box.textContent='Loading custom requests…';
-    const {data,error}=await db.from('custom_order_requests').select('id,customer_id,item_category,dimensions,color_preference,occasion,budget_range,timeline,notes,contact_phone,status,created_at').eq('seller_id',state.user.id).order('created_at',{ascending:false});
+    const {data,error}=await db.from('custom_order_requests').select('id,customer_id,contact_name,contact_email,item_category,dimensions,color_preference,occasion,budget_range,timeline,notes,contact_phone,status,created_at').eq('seller_id',state.user.id).order('created_at',{ascending:false});
     if(error) { box.textContent='Could not load custom requests: '+error.message; return; }
     state.requests=data||[]; $('requestNavCount').textContent=state.requests.filter(r=>['new','reviewing','quoted'].includes(r.status)).length;
     $('statRequests').textContent=state.requests.filter(r=>['new','reviewing'].includes(r.status)).length;
@@ -212,7 +212,7 @@
       const title=document.createElement('h3'); title.textContent=r.item_category; const sub=document.createElement('div'); sub.className='record-sub'; sub.textContent=new Date(r.created_at).toLocaleString('en-IN'); left.append(title,sub);
       const pill=document.createElement('span'); pill.className='pill'; pill.textContent=statusLabels[r.status]||r.status; head.append(left,pill);
       const grid=document.createElement('div'); grid.className='record-grid';
-      grid.append(infoBlock('Preferences',[r.dimensions,r.color_preference,r.occasion].filter(Boolean).join(' · ')||'Not specified'),infoBlock('Budget & timing',[r.budget_range,r.timeline].filter(Boolean).join(' · ')||'Not specified'),infoBlock('Customer contact',r.contact_phone||'Not provided'),infoBlock('Notes',r.notes||'No additional notes'));
+      grid.append(infoBlock('Preferences',[r.dimensions,r.color_preference,r.occasion].filter(Boolean).join(' · ')||'Not specified'),infoBlock('Budget & timing',[r.budget_range,r.timeline].filter(Boolean).join(' · ')||'Not specified'),infoBlock('Customer contact',[r.contact_name,r.contact_email,r.contact_phone].filter(Boolean).join(' · ')||'Not provided'),infoBlock('Notes',r.notes||'No additional notes'));
       const row=document.createElement('div'); row.className='status-row'; const label=document.createElement('small'); label.textContent='Request status:';
       const select=document.createElement('select'); requestStatuses.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=statusLabels[s]||s;select.append(o);});select.value=r.status;
       const save=document.createElement('button');save.className='mini-button';save.textContent='Save status';save.addEventListener('click',async()=>{save.disabled=true;try{const {error}=await db.from('custom_order_requests').update({status:select.value,updated_at:new Date().toISOString()}).eq('id',r.id).eq('seller_id',state.user.id);if(error)throw error;await loadRequests();toast('Custom request updated.');}catch(err){toast(err.message);}finally{save.disabled=false;}});
