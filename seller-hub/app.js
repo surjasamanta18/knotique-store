@@ -40,8 +40,9 @@
   }
   async function googleSignIn() {
     $('googleButton').disabled=true; authMessage('Opening Google sign-in…');
-    const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
-    if(error) { authMessage(error.message,true); $('googleButton').disabled=false; }
+    sessionStorage.setItem('knotique_seller_hub_return','1');
+    const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('../pages/account.html',location.href).toString(),queryParams:{prompt:'select_account'}}});
+    if(error) { sessionStorage.removeItem('knotique_seller_hub_return'); authMessage(error.message,true); $('googleButton').disabled=false; }
   }
   function authMessage(message,error=false) { const el=$('authMessage'); el.textContent=message||''; el.classList.toggle('error',!!error); }
 
