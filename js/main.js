@@ -55,7 +55,7 @@ function initPlaceholderNavActions() {
 
   if (accountBtn) {
     accountBtn.addEventListener('click', () => {
-      window.location.href = 'pages/account.html';
+      window.location.href = window.location.pathname.includes('/pages/') ? 'account.html' : 'pages/account.html';
     });
   }
 }

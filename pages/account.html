@@ -1,71 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Your Knotique customer account, profile, cart and order overview.">
-  <title>My Account — KNOTIQUE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/visual-refresh.css">
-</head>
-<body>
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="../index.html" class="brand-wordmark" aria-label="Knotique Homepage"><span class="brand-name">Knotique</span><span class="brand-subtitle">Handmade Crochet</span></a>
-      <nav><ul class="nav-links" id="navLinks">
-        <li><a href="../index.html" class="nav-link">Home</a></li>
-        <li><a href="shop.html" class="nav-link">Shop</a></li>
-        <li><a href="sell-with-knotique.html" class="nav-link">Sell with Knotique</a></li>
-      </ul></nav>
-      <div class="nav-actions"><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" aria-expanded="false"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg></button></div>
-    </div>
-  </header>
-  <main class="seller-page">
-    <div class="container seller-container">
-      <div class="section-header">
-        <span class="eyebrow-label">YOUR KNOTIQUE</span>
-        <h1>My account</h1>
-        <p>Your profile, shopping bag and order updates in one place.</p>
-      </div>
-      <section class="seller-panel" id="customerAuthPanel">
-        <div class="seller-panel-heading"><span class="eyebrow-label">CUSTOMER ACCOUNT</span><h2 id="customerAuthHeading">Create your account</h2><p id="customerAuthDescription">Create a Knotique account using your email address and a password.</p></div>
-        <form id="customerAuthForm" class="seller-form">
-          <label class="seller-field" for="customerEmail">Email address</label><input class="form-control" id="customerEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
-          <label class="seller-field" for="customerPassword">Password</label><input class="form-control" id="customerPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="At least 8 characters" required>
-          <button class="btn btn-solid" id="customerAuthSubmitBtn" type="submit">Create account</button>
-          <button class="btn btn-outline" id="customerGoogleBtn" type="button">Continue with Google</button>
-          <button class="btn btn-outline" id="customerAuthToggleBtn" type="button">Already have an account? Sign in</button>
-        </form>
-        <p class="seller-message" id="customerAuthMessage" role="status" aria-live="polite"></p>
-      </section>
-      <section class="seller-panel" id="customerAccountPanel" hidden>
-        <div class="seller-dashboard-top"><div><span class="eyebrow-label">ACCOUNT OVERVIEW</span><h2 id="customerDisplayName">Welcome back</h2><p id="customerEmailLabel" class="seller-muted"></p></div><button type="button" class="btn btn-outline btn-sm" id="customerSignOutBtn">Sign out</button></div>
-        <div class="seller-dashboard-grid">
-          <section class="seller-panel"><div class="seller-panel-heading"><span class="eyebrow-label">YOUR ACTIVITY</span><h2>Order summary</h2><p>Order totals will update when checkout and order tracking are available.</p></div>
-            <div class="customer-stat-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem">
-              <div class="customer-stat" style="padding:1rem;border:1px solid var(--accent-rose-border);border-radius:12px"><span class="seller-muted">Total orders</span><strong id="totalOrders" style="display:block;font-size:1.7rem">0</strong></div>
-              <div class="customer-stat" style="padding:1rem;border:1px solid var(--accent-rose-border);border-radius:12px"><span class="seller-muted">Pending</span><strong id="pendingOrders" style="display:block;font-size:1.7rem">0</strong></div>
-              <div class="customer-stat" style="padding:1rem;border:1px solid var(--accent-rose-border);border-radius:12px"><span class="seller-muted">Completed</span><strong id="completedOrders" style="display:block;font-size:1.7rem">0</strong></div>
-              <div class="customer-stat" style="padding:1rem;border:1px solid var(--accent-rose-border);border-radius:12px"><span class="seller-muted">Items in bag</span><strong id="customerCartCount" style="display:block;font-size:1.7rem">0</strong></div>
-            </div>
-            <p class="seller-muted" id="ordersAvailabilityNote" style="margin-top:1rem">You haven't placed any recorded orders yet. Order tracking will appear here once checkout is connected.</p>
-          </section>
-          <section class="seller-panel"><div class="seller-panel-heading"><span class="eyebrow-label">PROFILE</span><h2>Your details</h2><p>Your signed-in account information.</p></div>
-            <p><strong>Name</strong><br><span id="customerProfileName">Not provided</span></p>
-            <p><strong>Email</strong><br><span id="customerProfileEmail"></span></p>
-            <a class="btn btn-outline" href="shop.html">Continue shopping</a>
-            <a class="btn btn-solid" href="../index.html">Back to home</a>
-          </section>
-        </div>
-      </section>
-      <section class="seller-panel" style="margin-top:2rem"><div class="seller-panel-heading"><span class="eyebrow-label">GROW WITH US</span><h2>Sell with Knotique</h2><p>Are you a maker? Bring your handmade creations to the Knotique marketplace.</p><a class="btn btn-solid" href="sell-with-knotique.html">Explore selling with us</a></div></section>
-    </div>
-  </main>
-  <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; <span id="currentYear">2026</span> KNOTIQUE HANDMADE CROCHET.</p></div></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase-client.js"></script><script src="../js/main.js"></script><script src="../js/customer-account.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Account — KNOTIQUE</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/visual-refresh.css"><style>.account-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.account-card{background:var(--bg-ivory);border:1px solid var(--border-hairline);border-radius:var(--radius-soft);padding:1.5rem;margin-bottom:1.5rem}.account-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.account-form-grid .full{grid-column:1/-1}.account-orders{display:grid;gap:1rem}.account-order{border:1px solid var(--border-hairline);padding:1rem;border-radius:var(--radius-soft);background:var(--bg-bone)}.account-order-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.account-order-items{margin:.75rem 0 0;padding-left:1.2rem;color:var(--text-muted)}.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}.account-stat{padding:1rem;border:1px solid var(--border-hairline);border-radius:var(--radius-soft)}.account-stat strong{display:block;font-size:1.6rem}.account-message{margin-top:.75rem;min-height:1.2rem}.account-message.is-error{color:#a33}.account-message.is-success{color:#28734a}@media(max-width:700px){.account-layout{grid-template-columns:1fr}.account-form-grid{grid-template-columns:1fr}.account-form-grid .full{grid-column:auto}}</style></head><body>
+<header class="navbar"><div class="container nav-container"><a href="../index.html" class="brand-wordmark"><span class="brand-name">Knotique</span><span class="brand-subtitle">Handmade Crochet</span></a><nav><ul class="nav-links" id="navLinks"><li><a href="../index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="bespoke.html">Custom orders</a></li><li><a href="sell-with-knotique.html">Sell with Knotique</a></li></ul></nav></div></header>
+<main class="seller-page"><div class="container seller-container"><div class="section-header"><span class="eyebrow-label">YOUR KNOTIQUE</span><h1>My account</h1><p>Your profile, delivery details and order updates in one place.</p></div>
+<section class="seller-panel" id="customerAuthPanel"><div class="seller-panel-heading"><span class="eyebrow-label">CUSTOMER ACCOUNT</span><h2 id="customerAuthHeading">Create your account</h2><p id="customerAuthDescription">Use your email and password, or continue with Google.</p></div><form id="customerAuthForm" class="seller-form"><label class="seller-field" for="customerEmail">Email address</label><input class="form-control" id="customerEmail" type="email" autocomplete="email" required><label class="seller-field" for="customerPassword">Password</label><input class="form-control" id="customerPassword" type="password" minlength="8" maxlength="72" required><button class="btn btn-solid" id="customerAuthSubmitBtn" type="submit">Create account</button><button class="btn btn-outline" id="customerGoogleBtn" type="button">Continue with Google</button><button class="btn btn-outline" id="customerAuthToggleBtn" type="button">Already have an account? Sign in</button></form><p class="seller-message" id="customerAuthMessage" role="status" aria-live="polite"></p></section>
+<section id="customerAccountPanel" hidden><div class="account-card"><div class="seller-dashboard-top"><div><span class="eyebrow-label">ACCOUNT OVERVIEW</span><h2 id="customerDisplayName">Welcome back</h2><p id="customerEmailLabel" class="seller-muted"></p></div><button class="btn btn-outline btn-sm" id="customerSignOutBtn" type="button">Sign out</button></div><div class="account-stats"><div class="account-stat"><span class="seller-muted">Total orders</span><strong id="totalOrders">0</strong></div><div class="account-stat"><span class="seller-muted">In progress</span><strong id="pendingOrders">0</strong></div><div class="account-stat"><span class="seller-muted">Completed</span><strong id="completedOrders">0</strong></div></div><p class="seller-muted" id="ordersAvailabilityNote">Loading orders…</p></div>
+<div class="account-layout"><section class="account-card"><span class="eyebrow-label">PROFILE & DELIVERY</span><h2>Your details</h2><form id="customerProfileForm" class="account-form-grid"><div class="form-group full"><label class="form-label" for="profileFullName">Full name</label><input class="form-control" id="profileFullName" maxlength="120" required></div><div class="form-group"><label class="form-label" for="profilePhone">Phone</label><input class="form-control" id="profilePhone" type="tel" maxlength="30" required></div><div class="form-group"><label class="form-label" for="profileEmail">Email</label><input class="form-control" id="profileEmail" type="email" readonly></div><div class="form-group full"><label class="form-label" for="profileAddress1">Address line 1</label><input class="form-control" id="profileAddress1" maxlength="240" required></div><div class="form-group full"><label class="form-label" for="profileAddress2">Address line 2</label><input class="form-control" id="profileAddress2" maxlength="240"></div><div class="form-group"><label class="form-label" for="profileCity">City</label><input class="form-control" id="profileCity" required></div><div class="form-group"><label class="form-label" for="profileState">State</label><input class="form-control" id="profileState" required></div><div class="form-group"><label class="form-label" for="profilePostal">PIN code</label><input class="form-control" id="profilePostal" inputmode="numeric" required></div><div class="form-group full"><button class="btn btn-solid" id="saveProfileBtn" type="submit">Save profile</button></div></form><p class="account-message" id="profileMessage" role="status"></p></section>
+<section class="account-card"><span class="eyebrow-label">ORDER HISTORY</span><h2>Your orders</h2><div class="account-orders" id="customerOrdersList"><p class="seller-muted">Your orders will appear here after checkout.</p></div><a class="btn btn-outline" href="shop.html">Continue shopping</a></section></div><section class="account-card"><span class="eyebrow-label">MADE JUST FOR YOU</span><h2>Your custom requests</h2><div class="account-orders" id="customerCustomRequests"><p class="seller-muted">Your custom requests will appear here.</p></div><a class="btn btn-outline" href="bespoke.html">Create a custom request</a></section></section>
+<section class="account-card" style="margin-top:1.5rem"><span class="eyebrow-label">GROW WITH US</span><h2>Sell with Knotique</h2><p>Are you a maker? Bring your handmade creations to the Knotique marketplace.</p><a class="btn btn-solid" href="sell-with-knotique.html">Explore selling with us</a></section></div></main>
+<footer class="footer"><div class="container"><div class="footer-bottom">© <span id="currentYear">2026</span> KNOTIQUE HANDMADE CROCHET.</div></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase-client.js"></script><script src="../js/main.js"></script><script src="../js/customer-account.js"></script></body></html>

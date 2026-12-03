@@ -1,68 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const db = window.knotiqueSupabase, $ = id => document.getElementById(id);
-  const auth = $('customerAuthPanel'), panel = $('customerAccountPanel'), form = $('customerAuthForm'), message = $('customerAuthMessage');
-  let mode = 'signup';
-  if (!db) { say('Account service unavailable. Refresh and try again.', 'error'); return; }
-  form.addEventListener('submit', submitAuth);
-  $('customerGoogleBtn').addEventListener('click', signInWithGoogle);
-  $('customerAuthToggleBtn').addEventListener('click', () => {
-    mode = mode === 'signup' ? 'signin' : 'signup';
-    $('customerAuthHeading').textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
-    $('customerAuthDescription').textContent = mode === 'signup' ? 'Create a Knotique account using your email address and a password.' : 'Sign in with the email address and password you registered with.';
-    $('customerPassword').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
-    $('customerAuthSubmitBtn').textContent = mode === 'signup' ? 'Create account' : 'Sign in';
-    $('customerAuthToggleBtn').textContent = mode === 'signup' ? 'Already have an account? Sign in' : 'New to Knotique? Create an account';
-    $('customerPassword').value = ''; say('');
-  });
-  $('customerSignOutBtn').addEventListener('click', async () => { const { error } = await db.auth.signOut(); if (error) say(error.message, 'error'); });
-  db.auth.onAuthStateChange((_e, session) => render(session?.user || null));
-  db.auth.getSession().then(({ data, error }) => { if (error) say(error.message, 'error'); render(data?.session?.user || null); });
-  window.addEventListener('storage', updateCartCount);
-  updateCartCount();
-
-  async function signInWithGoogle() {
-    const button = $('customerGoogleBtn'); button.disabled = true; say('Redirecting to Google…');
-    try {
-      const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname, queryParams: { prompt: 'select_account' } } });
-      if (error) throw error;
-    } catch (error) { say(error.message || 'Google sign-in could not start.', 'error'); button.disabled = false; }
-  }
-  async function submitAuth(event) {
-    event.preventDefault();
-    const button = $('customerAuthSubmitBtn'), email = $('customerEmail').value.trim().toLowerCase(), password = $('customerPassword').value;
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return say('Enter a valid email address.', 'error');
-    if (password.length < 8) return say('Use a password with at least 8 characters.', 'error');
-    button.disabled = true;
-    try {
-      const result = mode === 'signup' ? await db.auth.signUp({ email, password }) : await db.auth.signInWithPassword({ email, password });
-      if (result.error) throw result.error;
-      if (mode === 'signup' && !result.data.session) { say('Account created. Check your email if confirmation is enabled.', 'success'); return; }
-      if (!result.data.user) throw new Error('No account was returned. Please try again.');
-      await ensureRole(result.data.user.id); render(result.data.user); say(mode === 'signup' ? 'Customer account created.' : 'Welcome back.', 'success');
-    } catch (error) { say(friendly(error), 'error'); }
-    finally { button.disabled = false; }
-  }
-  async function ensureRole(id) { const { error } = await db.from('account_roles').insert({ user_id: id, role: 'customer' }); if (error && error.code !== '23505') throw error; }
-  async function render(user) {
-    auth.hidden = !!user; panel.hidden = !user; if (!user) return;
-    const name = user.user_metadata?.full_name || user.user_metadata?.name || user.user_metadata?.display_name || 'Welcome back';
-    $('customerDisplayName').textContent = name;
-    $('customerProfileName').textContent = name === 'Welcome back' ? 'Not provided' : name;
-    $('customerEmailLabel').textContent = user.email || 'Signed in';
-    $('customerProfileEmail').textContent = user.email || '';
-    updateCartCount();
-    try { await ensureRole(user.id); } catch (_) { say('Signed in, but customer profile setup failed.', 'error'); }
-  }
-  function updateCartCount() {
-    let count = 0;
-    try { const items = JSON.parse(localStorage.getItem('knotique_cart_v1') || '[]'); count = Array.isArray(items) ? items.reduce((sum, item) => sum + Math.max(0, Number(item.quantity) || 0), 0) : 0; } catch (_) {}
-    $('customerCartCount').textContent = String(count);
-  }
-  function friendly(error) {
-    const m = String(error?.message || 'Something went wrong.');
-    if (/already registered|user already exists/i.test(m)) return 'This email already has an account. Choose Sign in instead.';
-    if (/invalid login credentials/i.test(m)) return 'Email or password is incorrect.';
-    return m;
-  }
-  function say(value, type) { message.textContent = value || ''; message.classList.toggle('is-error', type === 'error'); message.classList.toggle('is-success', type === 'success'); }
+ const db=window.knotiqueSupabase, $=id=>document.getElementById(id), auth=$('customerAuthPanel'), panel=$('customerAccountPanel'), msg=$('customerAuthMessage');
+ let mode='signup', user=null;
+ if(!db){message(msg,'Account service unavailable. Refresh and try again.','error');return;}
+ $('customerAuthForm').addEventListener('submit',authSubmit);
+ $('customerGoogleBtn').addEventListener('click',googleLogin);
+ $('customerAuthToggleBtn').addEventListener('click',()=>{mode=mode==='signup'?'signin':'signup';$('customerAuthHeading').textContent=mode==='signup'?'Create your account':'Welcome back';$('customerAuthSubmitBtn').textContent=mode==='signup'?'Create account':'Sign in';$('customerAuthToggleBtn').textContent=mode==='signup'?'Already have an account? Sign in':'New to Knotique? Create an account';$('customerPassword').value='';message(msg,'');});
+ $('customerSignOutBtn').addEventListener('click',async()=>{const {error}=await db.auth.signOut();if(error)message(msg,error.message,'error');});
+ $('customerProfileForm').addEventListener('submit',saveProfile);
+ db.auth.onAuthStateChange((_e,s)=>render(s?.user||null));
+ db.auth.getSession().then(({data,error})=>{if(error)message(msg,error.message,'error');render(data?.session?.user||null);});
+ async function googleLogin(){const b=$('customerGoogleBtn');b.disabled=true;message(msg,'Redirecting to Google…');try{const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error;}catch(e){message(msg,e.message,'error');b.disabled=false;}}
+ async function authSubmit(e){e.preventDefault();const b=$('customerAuthSubmitBtn'),email=$('customerEmail').value.trim().toLowerCase(),password=$('customerPassword').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return message(msg,'Enter a valid email address.','error');if(password.length<8)return message(msg,'Use at least 8 characters.','error');b.disabled=true;try{const r=mode==='signup'?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(mode==='signup'&&!r.data.session)return message(msg,'Account created. Check your email if confirmation is enabled.','success');await ensureRole(r.data.user.id);await render(r.data.user);message(msg,'You are signed in.','success');}catch(e){message(msg,e.message,'error');}finally{b.disabled=false;}}
+ async function ensureRole(id){const {error}=await db.from('account_roles').insert({user_id:id,role:'customer'});if(error&&error.code!=='23505')throw error;}
+ async function render(next){user=next;auth.hidden=!!user;panel.hidden=!user;if(!user)return;$('customerDisplayName').textContent=user.user_metadata?.full_name||user.user_metadata?.name||'Welcome back';$('customerEmailLabel').textContent=user.email||'';$('profileEmail').value=user.email||'';try{await ensureRole(user.id);await loadProfile();await loadOrders();await loadCustomRequests();}catch(e){message(msg,'Account data could not load: '+e.message,'error');}}
+ async function loadProfile(){const {data,error}=await db.from('customer_profiles').select('*').eq('user_id',user.id).maybeSingle();if(error)throw error;$('profileFullName').value=data?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||'';$('profilePhone').value=data?.phone||'';$('profileAddress1').value=data?.address_line1||'';$('profileAddress2').value=data?.address_line2||'';$('profileCity').value=data?.city||'';$('profileState').value=data?.state||'';$('profilePostal').value=data?.postal_code||'';}
+ async function saveProfile(e){e.preventDefault();const b=$('saveProfileBtn');b.disabled=true;message($('profileMessage'),'Saving…');const row={user_id:user.id,full_name:$('profileFullName').value.trim(),phone:$('profilePhone').value.trim(),address_line1:$('profileAddress1').value.trim(),address_line2:$('profileAddress2').value.trim(),city:$('profileCity').value.trim(),state:$('profileState').value.trim(),postal_code:$('profilePostal').value.trim(),updated_at:new Date().toISOString()};try{const {error}=await db.from('customer_profiles').upsert(row,{onConflict:'user_id'});if(error)throw error;$('customerDisplayName').textContent=row.full_name||'Welcome back';message($('profileMessage'),'Profile saved.','success');}catch(e){message($('profileMessage'),e.message,'error');}finally{b.disabled=false;}}
+ async function loadOrders(){const list=$('customerOrdersList');list.textContent='Loading orders…';const {data:orders,error}=await db.from('orders').select('id,order_number,status,subtotal,created_at').eq('customer_id',user.id).order('created_at',{ascending:false});if(error)throw error;const done=orders.filter(o=>o.status==='completed').length,pending=orders.filter(o=>!['completed','cancelled'].includes(o.status)).length;$('totalOrders').textContent=orders.length;$('pendingOrders').textContent=pending;$('completedOrders').textContent=done;$('ordersAvailabilityNote').textContent=orders.length+' saved order(s)';if(!orders.length){list.textContent='You have not placed an order yet.';return;}const ids=orders.map(o=>o.id),r=await db.from('order_items').select('order_id,product_name,quantity,unit_price,variant_label,status').in('order_id',ids);if(r.error)throw r.error;list.replaceChildren();orders.forEach(o=>{const card=document.createElement('article');card.className='account-order';const h=document.createElement('strong');h.textContent=o.order_number+' · '+o.status;const d=document.createElement('p');d.textContent=new Date(o.created_at).toLocaleString('en-IN');const total=document.createElement('p');total.textContent='Total: ₹'+Number(o.subtotal).toFixed(2);const ul=document.createElement('ul');ul.className='account-order-items';r.data.filter(i=>i.order_id===o.id).forEach(i=>{const li=document.createElement('li');li.textContent=i.product_name+' × '+i.quantity+' · '+i.status;ul.append(li);});card.append(h,d,total,ul);list.append(card);});}
+ async function loadCustomRequests(){const list=$('customerCustomRequests');if(!list)return;const {data:requests,error}=await db.from('custom_order_requests').select('id,seller_id,item_category,status,created_at,budget_range,timeline').eq('customer_id',user.id).order('created_at',{ascending:false});if(error)throw error;if(!requests.length){list.textContent='No custom requests yet.';return;}const ids=[...new Set(requests.map(r=>r.seller_id))];const {data:profiles}=await db.from('seller_profiles').select('seller_id,display_name').in('seller_id',ids);const names=new Map((profiles||[]).map(p=>[p.seller_id,p.display_name]));list.replaceChildren();requests.forEach(r=>{const card=document.createElement('article');card.className='account-order';const title=document.createElement('strong');title.textContent=r.item_category+' · '+r.status;const seller=document.createElement('p');seller.textContent='Maker: '+(names.get(r.seller_id)||'Knotique Maker');const date=document.createElement('p');date.textContent=new Date(r.created_at).toLocaleString('en-IN');const details=document.createElement('p');details.textContent='Budget: '+(r.budget_range||'Not specified')+' · Timeline: '+(r.timeline||'Flexible');card.append(title,seller,date,details);list.append(card);});}
+ function message(node,text,type){node.textContent=text||'';node.classList.toggle('is-error',type==='error');node.classList.toggle('is-success',type==='success');}
 });
