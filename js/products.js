@@ -218,7 +218,6 @@ function renderProducts(items, container) {
         <!-- Mobile Persistent Action Button (no hover required) -->
         <div class="mobile-card-action">
           <button class="btn btn-solid btn-sm btn-add-cart" style="width: 100%;" data-id="${product.id}" ${product.inStock === false ? "disabled" : ""}>${product.inStock === false ? "Sold out" : "Add to Bag +"}
-            Add to Bag +
           </button>
         </div>
       </div>
