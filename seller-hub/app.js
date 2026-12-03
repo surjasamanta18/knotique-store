@@ -12,6 +12,7 @@
   $('loginForm').addEventListener('submit', signIn);
   $('googleButton').addEventListener('click', googleSignIn);
   $('signOutButton').addEventListener('click', async () => { await db.auth.signOut(); });
+  $('unauthorizedSignOut').addEventListener('click', async () => { await db.auth.signOut(); });
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => showView(b.dataset.jump)));
   $('addProductButton').addEventListener('click', () => openProductForm());
@@ -50,8 +51,8 @@
     try {
       const {data:role,error}=await db.from('account_roles').select('role').eq('user_id',state.user.id).eq('role','seller').maybeSingle();
       if(error) throw error;
-      if(!role) { $('appShell').hidden=true; $('authShell').hidden=false; $('loginForm').hidden=true; $('googleButton').hidden=true; authMessage('This account does not have seller access yet. Sign out and use your existing approved seller account, or contact the Knotique team.',true); return; }
-      $('loginForm').hidden=false; $('googleButton').hidden=false;
+      if(!role) { $('appShell').hidden=true; $('authShell').hidden=false; $('loginForm').hidden=true; $('googleButton').hidden=true; $('unauthorizedSignOut').hidden=false; authMessage('This account does not have seller access yet. Sign out and use your existing approved seller account, or contact the Knotique team.',true); return; }
+      $('loginForm').hidden=false; $('googleButton').hidden=false; $('unauthorizedSignOut').hidden=true;
       const fallback=state.user.user_metadata?.full_name||state.user.user_metadata?.name||state.user.email?.split('@')[0]||'Maker';
       const {data:profile,error:profileError}=await db.from('seller_profiles').select('*').eq('seller_id',state.user.id).maybeSingle();
       if(profileError) throw profileError;
