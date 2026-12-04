@@ -65,7 +65,7 @@ async function fetchPublishedSellerProducts() {
   try {
     const { data, error } = await db
       .from('seller_products')
-      .select('id,name,price,description,category,image_path,created_at')
+      .select('id,name,price,description,category,image_path,created_at,variants')
       .eq('is_published', true)
       .order('created_at', { ascending: false });
 
@@ -88,7 +88,7 @@ async function fetchPublishedSellerProducts() {
       category: labels[item.category] || 'Other handmade',
       subCategory: item.category,
       image: db.storage.from('product-images').getPublicUrl(item.image_path).data.publicUrl,
-      variants: null,
+      variants: item.variants && typeof item.variants === 'object' ? item.variants : null,
       inStock: true,
       featured: false,
       isBestseller: false,
@@ -153,15 +153,11 @@ function renderProducts(items, container) {
   items.forEach(product => {
     // Initialize default selection state
     if (!activeCardSelections[product.id]) {
-      const defaultVariantKey = product.variants ? Object.keys(product.variants)[0] : null;
-      const defaultVariantVal = defaultVariantKey ? product.variants[defaultVariantKey][0] : 'Standard';
-      
-      activeCardSelections[product.id] = {
-        top: null,
-        bottom: null,
-        size: defaultVariantVal,
-        selectedVariant: defaultVariantVal
-      };
+      const defaults = {};
+      Object.entries(product.variants || {}).forEach(([group, options]) => {
+        if (Array.isArray(options) && options.length) defaults[group] = options[0];
+      });
+      activeCardSelections[product.id] = { options: defaults, size: Object.values(defaults)[0] || 'Standard', selectedVariant: Object.entries(defaults).map(([k,v]) => k + ': ' + v).join(' · ') || 'Standard' };
     }
 
     const card = document.createElement('article');
@@ -170,26 +166,26 @@ function renderProducts(items, container) {
 
     // Build Swatches HTML if variants exist
     let swatchHTML = '';
-    if (product.variants) {
-      const groupKey = Object.keys(product.variants)[0]; // e.g. 'color' or 'size' or 'style'
-      const options = product.variants[groupKey] || [];
-
-      swatchHTML = `
-        <div>
-          <div class="swatch-group-label">
-            <span>${escapeHTML(groupKey)}</span>
-            <span class="selected-value" id="val-${product.id}">${escapeHTML(activeCardSelections[product.id].selectedVariant)}</span>
+    if (product.variants && Object.keys(product.variants).length) {
+      swatchHTML = Object.entries(product.variants).map(([groupKey, options]) => {
+        if (!Array.isArray(options) || !options.length) return '';
+        const selected = activeCardSelections[product.id].options[groupKey] || options[0];
+        return `
+          <div class="seller-variant-group">
+            <div class="swatch-group-label">
+              <span>${escapeHTML(groupKey)}</span>
+              <span class="selected-value">${escapeHTML(selected)}</span>
+            </div>
+            <div class="swatches-row">
+              ${options.map(opt => `
+                <button type="button" class="swatch-btn ${opt === selected ? 'selected' : ''}"
+                        data-prod="${product.id}" data-group="${escapeHTML(groupKey)}"
+                        data-size="${escapeHTML(opt)}">${escapeHTML(opt)}</button>
+              `).join('')}
+            </div>
           </div>
-          <div class="swatches-row">
-            ${options.map((opt, idx) => `
-              <button class="swatch-btn ${idx === 0 ? 'selected' : ''}" 
-                      data-prod="${product.id}" 
-                      data-group="${groupKey}" 
-                      data-size="${escapeHTML(opt)}">${escapeHTML(opt)}</button>
-            `).join('')}
-          </div>
-        </div>
-      `;
+        `;
+      }).join('');
     }
 
     card.innerHTML = `
@@ -237,20 +233,18 @@ function attachSwatchListeners(container) {
       e.preventDefault();
       const prodId = btn.getAttribute('data-prod');
       const sizeVal = btn.getAttribute('data-size');
-
-      // Unselect siblings
+      const group = btn.getAttribute('data-group');
       const parentRow = btn.closest('.swatches-row');
       parentRow.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-
-      // Update active selection state
       if (activeCardSelections[prodId]) {
+        activeCardSelections[prodId].options[group] = sizeVal;
+        const entries = Object.entries(activeCardSelections[prodId].options);
+        activeCardSelections[prodId].selectedVariant = entries.map(([k,v]) => k + ': ' + v).join(' · ') || sizeVal;
         activeCardSelections[prodId].size = sizeVal;
-        activeCardSelections[prodId].selectedVariant = sizeVal;
       }
-
-      const labelEl = document.getElementById(`val-${prodId}`);
-      if (labelEl) labelEl.textContent = sizeVal;
+      const valueEl = btn.closest('.seller-variant-group')?.querySelector('.selected-value');
+      if (valueEl) valueEl.textContent = sizeVal;
     });
   });
 }
