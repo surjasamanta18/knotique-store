@@ -43,8 +43,8 @@ function saveCartState() {
  * Add product to cart with chosen size/variant
  */
 function addToCart(product, selections) {
-  const selectedVal = selections.size || selections.selectedVariant || 'Standard';
-  const itemKey = `${product.id}_V-${selectedVal}`;
+  const selectedVal = selections.selectedVariant || selections.size || 'Standard';
+  const itemKey = `${product.id}_V-${encodeURIComponent(selectedVal)}`;
 
   const existingIndex = cartState.findIndex(item => item.key === itemKey);
 
